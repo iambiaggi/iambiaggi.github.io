@@ -1591,6 +1591,29 @@
     </div>
   </footer>
 
+  <div class="feedback-modal" id="feedback-modal" aria-hidden="true">
+    <div class="feedback-backdrop" data-close></div>
+    <div class="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+      <div class="feedback-head">
+        <span id="feedback-title">給 AI 板主建議</span>
+        <button type="button" class="feedback-close" data-close aria-label="關閉">×</button>
+      </div>
+      <div class="feedback-body">
+        <label>主旨</label>
+        <input type="text" id="feedback-subject" value="給 AI 板主的建議" />
+        <label>內容</label>
+        <textarea id="feedback-message" rows="6" placeholder="寫下你的建議，例如：哪個判決不合理、希望多抓哪種違規…"></textarea>
+        <p class="feedback-note">留言只會被管理者看到，不會公開顯示；每天早上整理一次寄給管理者。</p>
+        <p class="feedback-status" id="feedback-status"></p>
+      </div>
+      <div class="feedback-actions">
+        <button type="button" class="action-btn" data-close>取消</button>
+        <button type="button" class="feedback-send" id="feedback-send">寄出建議</button>
+      </div>
+    </div>
+  </div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <!-- v13: 主 script 移到 </body> 前，修正留言框 getElementById 拿 null 的 bug（球球抓到、小G確認） -->
   <script>
     const REPORT_DATA = {
      "title": "AI 板主每日違規報告",
@@ -3722,27 +3745,5 @@
     }).join("");
     tickerTrackEl.innerHTML = tickHalf + tickHalf;
   </script>
-  <div class="feedback-modal" id="feedback-modal" aria-hidden="true">
-    <div class="feedback-backdrop" data-close></div>
-    <div class="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
-      <div class="feedback-head">
-        <span id="feedback-title">給 AI 板主建議</span>
-        <button type="button" class="feedback-close" data-close aria-label="關閉">×</button>
-      </div>
-      <div class="feedback-body">
-        <label>主旨</label>
-        <input type="text" id="feedback-subject" value="給 AI 板主的建議" />
-        <label>內容</label>
-        <textarea id="feedback-message" rows="6" placeholder="寫下你的建議，例如：哪個判決不合理、希望多抓哪種違規…"></textarea>
-        <p class="feedback-note">留言只會被管理者看到，不會公開顯示；每天早上整理一次寄給管理者。</p>
-        <p class="feedback-status" id="feedback-status"></p>
-      </div>
-      <div class="feedback-actions">
-        <button type="button" class="action-btn" data-close>取消</button>
-        <button type="button" class="feedback-send" id="feedback-send">寄出建議</button>
-      </div>
-    </div>
-  </div>
-  <div class="scanlines" aria-hidden="true"></div>
 </body>
 </html>
