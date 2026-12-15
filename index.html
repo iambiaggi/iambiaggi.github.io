@@ -1355,6 +1355,51 @@
       }
     }
 
+    /* === v11: 手機版排版修正（iPhone 11 回饋） === */
+    .nowrap {
+      white-space: nowrap;
+    }
+    /* 2. 展開按鈕：不換行、不被擠壓 */
+    .collapsed-hint .expand-cta {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    /* 3. 終端機：關鍵詞不拆開 */
+    .terminal-body {
+      word-break: keep-all;
+    }
+    @media (max-width: 720px) {
+      /* 1. 篩選 pill：兩欄等寬 */
+      .filter-pills {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        flex: 1 1 100%;
+      }
+      .pill-btn {
+        min-width: 0;
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+      .pill-btn span:not(.pill-count):not(.pill-dot) {
+        flex: 1 1 auto;
+        min-width: 0;
+        text-align: center;
+      }
+      /* 3. 終端機框：字小一點 */
+      .terminal-body {
+        font-size: 13.5px;
+        line-height: 2;
+      }
+      /* 4. 標題：改小、允許換行 */
+      .section-header > div {
+        min-width: 0;
+      }
+      .section-title {
+        font-size: 19px;
+        overflow-wrap: break-word;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -1447,9 +1492,9 @@
           <div class="terminal-head"><span>批踢踢實業坊</span><span>ptt.cc</span></div>
           <div class="terminal-body">
             <div class="terminal-log">
-              <div>看板《Gossiping》八卦板　2026-12-14 巡邏紀錄</div>
+              <div>看板《Gossiping》八卦板　<span class="nowrap">2026-12-14</span> 巡邏紀錄</div>
               <div>文章 <b>828</b> 篇　推文 <b>25,651</b> 樓　違規 <b>141</b> 件</div>
-              <div>系統狀態：<span class="term-ok">巡邏中</span>　分類 <b>8</b> 類　最大宗：推文政問 <b>81</b> 件</div>
+              <div>系統狀態：<span class="term-ok">巡邏中</span>　分類 <b>8</b> 類　<span class="nowrap">最大宗：推文政問 <b>81</b> 件</span></div>
               <div>※ 發信站: 批踢踢實業坊(ptt.cc)<span class="blink-cursor"></span></div>
             </div>
             <div class="terminal-art" aria-hidden="true">
