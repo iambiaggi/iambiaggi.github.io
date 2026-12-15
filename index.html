@@ -1322,6 +1322,39 @@
       font-weight: 700;
     }
 
+    /* === v10: Hero 收緊、按鈕與總瀏覽移到右側（副標題高度） === */
+    .hero {
+      padding: 24px 0 20px;
+    }
+    .hero .container {
+      position: static;
+    }
+    .hero-feedback-btn {
+      right: calc((100vw - 1240px) / 2 + 24px);
+      bottom: 16px;
+      top: auto;
+    }
+    .hero-views {
+      position: absolute;
+      right: 24px;
+      bottom: 16px;
+      margin: 0;
+      text-align: right;
+    }
+    @media (max-width: 1559px) {
+      .hero-feedback-btn {
+        position: static;
+        display: flex;
+        width: max-content;
+        margin: 16px auto 0;
+      }
+      .hero-views {
+        position: static;
+        margin: 12px auto 0;
+        text-align: center;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -1401,10 +1434,9 @@
       <p class="hero-subtitle">
         針對看板全日公開文章與推文進行自動化板規稽核，將違規事實、原文紀錄與初判建議完整公開呈現。
       </p>
-      <p class="hero-views" id="hero-views" hidden>總瀏覽 <span id="view-count">…</span> 人次</p>
-
-      <button type="button" class="hero-feedback-btn" id="feedback-open-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>給 AI 板主建議</button>
     </div>
+    <p class="hero-views" id="hero-views" hidden>總瀏覽 <span id="view-count">…</span> 人次</p>
+    <button type="button" class="hero-feedback-btn" id="feedback-open-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>給 AI 板主建議</button>
   </header>
 
   <main>
