@@ -1309,6 +1309,19 @@
       transform: translateY(-1px);
     }
 
+    /* === v9: 總瀏覽計數 === */
+    .hero-views {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 24px;
+    }
+    .hero-views span {
+      color: var(--nv-green-bright);
+      font-weight: 700;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -1388,6 +1401,7 @@
       <p class="hero-subtitle">
         針對看板全日公開文章與推文進行自動化板規稽核，將違規事實、原文紀錄與初判建議完整公開呈現。
       </p>
+      <p class="hero-views" id="hero-views" hidden>總瀏覽 <span id="view-count">…</span> 人次</p>
 
       <button type="button" class="hero-feedback-btn" id="feedback-open-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>給 AI 板主建議</button>
     </div>
@@ -3539,6 +3553,23 @@
     // 意見回饋留言板：POST 到 Apps Script，存進管理者專用試算表，不公開顯示
     const FEEDBACK_ENDPOINT = "https://script.google.com/macros/s/AKfycbzpJGJ66KtVA3MycUqBG-VZ1pIMtriCEgUFhfz3QsMbxLTQ4JeI3bEQCKDhC3Bs2Xxm/exec";
     const FEEDBACK_KEY = "ptt-feedback-2026";
+
+    // 總瀏覽計數：JSONP 呼叫 Apps Script 計數（每載入一次 +1，失敗時不顯示）
+    (function () {
+      var box = document.getElementById("hero-views");
+      var num = document.getElementById("view-count");
+      var done = false;
+      window.__pttViews = function (count) {
+        done = true;
+        num.textContent = Number(count).toLocaleString("en-US");
+        box.hidden = false;
+      };
+      var s = document.createElement("script");
+      s.src = FEEDBACK_ENDPOINT + "?action=hit&callback=__pttViews";
+      s.onerror = function () { box.hidden = true; };
+      document.head.appendChild(s);
+      setTimeout(function () { if (!done) box.hidden = true; }, 5000);
+    })();
     const feedbackModal = document.getElementById("feedback-modal");
     const feedbackSubject = document.getElementById("feedback-subject");
     const feedbackMessage = document.getElementById("feedback-message");
