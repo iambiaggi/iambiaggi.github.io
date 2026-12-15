@@ -1400,6 +1400,17 @@
       }
     }
 
+    /* === v12: 終端機改 flex 段落，手機換行整段移動、不留孤字（問過小G） === */
+    .term-row {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 1em;
+      row-gap: 2px;
+    }
+    .term-item {
+      white-space: nowrap;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -1492,9 +1503,9 @@
           <div class="terminal-head"><span>批踢踢實業坊</span><span>ptt.cc</span></div>
           <div class="terminal-body">
             <div class="terminal-log">
-              <div>看板《Gossiping》八卦板　<span class="nowrap">2026-12-14</span> 巡邏紀錄</div>
-              <div>文章 <b>828</b> 篇　推文 <b>25,651</b> 樓　違規 <b>141</b> 件</div>
-              <div>系統狀態：<span class="term-ok">巡邏中</span>　分類 <b>8</b> 類　<span class="nowrap">最大宗：推文政問 <b>81</b> 件</span></div>
+              <div class="term-row"><span class="term-item">看板《Gossiping》八卦板</span><span class="term-item">2026-12-14 巡邏紀錄</span></div>
+              <div class="term-row"><span class="term-item">文章 <b>828</b> 篇</span><span class="term-item">推文 <b>25,651</b> 樓</span><span class="term-item">違規 <b>141</b> 件</span></div>
+              <div class="term-row"><span class="term-item">系統狀態：<span class="term-ok">巡邏中</span></span><span class="term-item">分類 <b>8</b> 類</span><span class="term-item">最大宗：推文政問 <b>81</b> 件</span></div>
               <div>※ 發信站: 批踢踢實業坊(ptt.cc)<span class="blink-cursor"></span></div>
             </div>
             <div class="terminal-art" aria-hidden="true">
