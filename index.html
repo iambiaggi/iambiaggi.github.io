@@ -1411,6 +1411,87 @@
       white-space: nowrap;
     }
 
+    /* === 投票測試版：卡片右下角推/噓按鈕（v2：拿掉「這判決準嗎？」，按鈕改到最後一行右端） === */
+    .vote-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .vc-action,
+    .vc-value-last {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+    .vc-action > span,
+    .vc-value-last > span {
+      flex: 1 1 auto;
+    }
+    .occ-quote-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+    .occ-quote-row .occ-quote {
+      flex: 1 1 auto;
+    }
+    .occ-note {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+    .occ-note-text {
+      flex: 1 1 auto;
+    }
+    .vote-btn {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1;
+      padding: 7px 12px;
+      min-width: 64px;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: transparent;
+      color: #c9cdd6;
+      cursor: pointer;
+    }
+    .vote-btn .vote-count {
+      font-weight: 700;
+      margin-left: 2px;
+    }
+    .vote-btn.vote-up.is-active {
+      background: rgba(118, 185, 0, 0.18);
+      border-color: #76b900;
+      color: #a5e22e;
+    }
+    .vote-btn.vote-down.is-active {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: #fb7185;
+      color: #fda4af;
+    }
+    .vote-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+    @media (pointer: coarse) {
+      .vote-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 8px 14px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -1614,6 +1695,7 @@
   </div>
   <div class="scanlines" aria-hidden="true"></div>
   <!-- v13: 主 script 移到 </body> 前，修正留言框 getElementById 拿 null 的 bug（球球抓到、小G確認） -->
+  <!-- v14: 卡片推/噓投票正式版（接後端；三點修正：後端票數載入後寫回本機、key 加識別碼、觸控按鈕 40px；球球、小A、Grok 三邊一致） -->
   <script>
     const REPORT_DATA = {
      "title": "AI 板主每日違規報告",
@@ -3485,7 +3567,7 @@
           const grid = document.createElement("div");
           grid.className = "structured-grid";
 
-          cat.items.forEach((item) => {
+          cat.items.forEach((item, itemIdx) => {
             const card = document.createElement("article");
             card.className = "violation-card";
             card.dataset.searchText = [
@@ -3498,9 +3580,7 @@
               item.earlier || ""
             ].join(" ").toLowerCase();
 
-            const earlierHtml = item.earlier
-              ? `<div class="vc-label">先發文紀錄</div><div class="vc-value">${escapeHtml(item.earlier)}</div>`
-              : "";
+            const voteKey = voteKeyFor(cat.name, item.user, "a" + itemIdx);
 
             card.innerHTML = `
               <div class="vc-top">
@@ -3517,8 +3597,8 @@
                 <div class="vc-label">違反板規</div>
                 <div class="vc-value">${escapeHtml(item.rule)}</div>
                 <div class="vc-label">建議處分</div>
-                <div class="vc-value vc-action">${escapeHtml(item.action)}</div>
-                ${earlierHtml}
+                <div class="vc-value vc-action"><span>${escapeHtml(item.action)}</span>${item.earlier ? "" : voteBoxHtml(voteKey)}</div>
+                ${item.earlier ? `<div class="vc-label">先發文紀錄</div><div class="vc-value vc-value-last"><span>${escapeHtml(item.earlier)}</span>${voteBoxHtml(voteKey)}</div>` : ""}
               </div>
             `;
             grid.appendChild(card);
@@ -3533,19 +3613,26 @@
             const card = document.createElement("article");
             card.className = "push-card";
 
+            const lastOcc = item.occurrences[item.occurrences.length - 1];
+            const voteKey = voteKeyFor(cat.name, item.user, lastOcc.code + ":" + lastOcc.floor);
             const occStrings = [];
-            const occHtml = item.occurrences.map((occ) => {
+            const occHtml = item.occurrences.map((occ, occIdx) => {
               occStrings.push(occ.code, occ.floor, occ.quote, occ.note || "");
+              const isLast = occIdx === item.occurrences.length - 1;
+              const voteHtml = isLast ? voteBoxHtml(voteKey) : "";
               const noteHtml = occ.note
-                ? `<div class="occ-note"><span class="occ-note-label">NOTE //</span>${escapeHtml(occ.note)}</div>`
+                ? `<div class="occ-note"><span class="occ-note-label">NOTE //</span><span class="occ-note-text">${escapeHtml(occ.note)}</span>${voteHtml}</div>`
                 : "";
+              const quoteRow = occ.note
+                ? `<div class="occ-quote">${escapeHtml(occ.quote)}</div>`
+                : `<div class="occ-quote-row"><div class="occ-quote">${escapeHtml(occ.quote)}</div>${voteHtml}</div>`;
               return `
                 <div class="occ-item">
                   <div class="occ-meta">
                     <span class="code-tag">代碼 ${escapeHtml(occ.code)}</span>
                     <span class="floor-tag">${escapeHtml(occ.floor)}</span>
                   </div>
-                  <div class="occ-quote">${escapeHtml(occ.quote)}</div>
+                  ${quoteRow}
                   ${noteHtml}
                 </div>
               `;
@@ -3744,6 +3831,100 @@
       return `<span class="ticker-item"><span class="ticker-sym" style="color:${color}">${sym}</span>${escapeHtml(cat.name)} <b style="color:${color}">${cat.count} 件</b></span><span class="ticker-sep">◆</span>`;
     }).join("");
     tickerTrackEl.innerHTML = tickHalf + tickHalf;
+
+    // === 投票（測試版：票數只存在瀏覽器 localStorage，不連後端；正式版把 VOTE_TEST_MODE 改 false） ===
+    const VOTE_TEST_MODE = false;
+    const VOTE_ENDPOINT = FEEDBACK_ENDPOINT;
+    const VOTE_STORE_KEY = "ptt-votes-test-2026-12-14";
+    let votesLoaded = false;
+    function getVoterId() {
+      let id = null;
+      try { id = localStorage.getItem("ptt-voter-id"); } catch (e) {}
+      if (!id) {
+        id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ("v-" + Date.now() + "-" + Math.random().toString(36).slice(2));
+        try { localStorage.setItem("ptt-voter-id", id); } catch (e) {}
+      }
+      return id;
+    }
+    function voteKeyFor(catName, userLabel, extra) {
+      return REPORT_DATA.date + "|" + catName + "|" + userLabel + (extra ? "|" + extra : "");
+    }
+    function voteBoxHtml(key) {
+      return `<div class="vote-box" data-vote-key="${escapeHtml(key)}"><button type="button" class="vote-btn vote-up" data-vote="up">推 <span class="vote-count">0</span></button><button type="button" class="vote-btn vote-down" data-vote="down">噓 <span class="vote-count">0</span></button></div>`;
+    }
+    function readVoteStore() {
+      try { return JSON.parse(localStorage.getItem(VOTE_STORE_KEY) || "{}"); }
+      catch (e) { return {}; }
+    }
+    function writeVoteStore(store) {
+      try { localStorage.setItem(VOTE_STORE_KEY, JSON.stringify(store)); } catch (e) {}
+    }
+    function renderVoteBox(box, entry) {
+      const upBtn = box.querySelector(".vote-up");
+      const downBtn = box.querySelector(".vote-down");
+      upBtn.querySelector(".vote-count").textContent = entry.up;
+      downBtn.querySelector(".vote-count").textContent = entry.down;
+      upBtn.classList.toggle("is-active", entry.mine === "up");
+      downBtn.classList.toggle("is-active", entry.mine === "down");
+    }
+    function renderAllVotes(store) {
+      document.querySelectorAll(".vote-box").forEach((box) => {
+        const entry = (store && store[box.dataset.voteKey]) || { up: 0, down: 0, mine: null };
+        renderVoteBox(box, entry);
+      });
+    }
+    function loadVotes() {
+      if (VOTE_TEST_MODE) { votesLoaded = true; renderAllVotes(readVoteStore()); return; }
+      const cb = "__pttVotes";
+      window[cb] = function (data) {
+        const store = {};
+        const counts = (data && data.counts) || {};
+        const mine = (data && data.mine) || {};
+        Object.keys(counts).forEach((k) => {
+          store[k] = { up: counts[k].up || 0, down: counts[k].down || 0, mine: mine[k] || null };
+        });
+        // 後端資料同步寫回本機，讓 click handler 讀到正確數字，不蓋掉後端總票數
+        if (!VOTE_TEST_MODE) writeVoteStore(store);
+        votesLoaded = true;
+        renderAllVotes(store);
+      };
+      const s = document.createElement("script");
+      s.src = VOTE_ENDPOINT + "?action=votes&voterId=" + encodeURIComponent(getVoterId()) + "&callback=" + cb;
+      // 後端載入失敗時退回本機資料，投票不要整個卡死
+      s.onerror = function () { votesLoaded = true; renderAllVotes(readVoteStore()); };
+      document.head.appendChild(s);
+    }
+    function sendVoteToBackend(key, entry) {
+      fetch(VOTE_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ key: FEEDBACK_KEY, action: "vote", itemKey: key, voterId: getVoterId(), vote: entry.mine || "none" })
+      }).catch(() => {});
+    }
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".vote-btn");
+      if (!btn || !votesLoaded) return;
+      const box = btn.closest(".vote-box");
+      const key = box.dataset.voteKey;
+      const choice = btn.dataset.vote;
+      const store = readVoteStore();
+      const entry = store[key] || { up: 0, down: 0, mine: null };
+      if (entry.mine === choice) {
+        entry[choice] -= 1;
+        entry.mine = null;
+      } else {
+        if (entry.mine === "up") entry.up -= 1;
+        if (entry.mine === "down") entry.down -= 1;
+        entry[choice] += 1;
+        entry.mine = choice;
+      }
+      store[key] = entry;
+      writeVoteStore(store);
+      renderVoteBox(box, entry);
+      if (!VOTE_TEST_MODE) sendVoteToBackend(key, entry);
+    });
+    loadVotes();
   </script>
 </body>
 </html>
