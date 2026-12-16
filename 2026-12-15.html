@@ -1,0 +1,3264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 板主每日違規報告：2026-12-15</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #0b0b0b;
+      --bg-panel: #111111;
+      --bg-card: #151515;
+      --bg-card-hover: #1a1a1a;
+      --nv-green: #76B900;
+      --nv-green-bright: #8cd600;
+      --nv-green-dim: rgba(118, 185, 0, 0.14);
+      --nv-green-border: rgba(118, 185, 0, 0.45);
+      --border-subtle: #242424;
+      --border-strong: #333333;
+      --text-primary: #f3f3f3;
+      --text-secondary: #a6a6a6;
+      --text-muted: #707070;
+      --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      background-image:
+        linear-gradient(rgba(118, 185, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(118, 185, 0, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Accent Line */
+    .top-bar {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--nv-green) 0%, #a5eb26 45%, rgba(118, 185, 0, 0.15) 100%);
+      box-shadow: 0 0 18px rgba(118, 185, 0, 0.55);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 56px 0 44px;
+      border-bottom: 1px solid var(--border-subtle);
+      background:
+        radial-gradient(circle at 82% 18%, rgba(118, 185, 0, 0.14) 0%, rgba(118, 185, 0, 0.03) 38%, transparent 65%),
+        linear-gradient(180deg, rgba(17, 17, 17, 0.85) 0%, rgba(11, 11, 11, 0.96) 100%);
+      overflow: hidden;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--nv-green);
+      border: 1px solid var(--nv-green-border);
+      background: rgba(118, 185, 0, 0.08);
+      padding: 5px 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero-eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--nv-green);
+      box-shadow: 0 0 8px var(--nv-green);
+    }
+
+    .hero-title {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4.4vw, 48px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: #ffffff;
+    }
+
+    .hero-title .accent-date {
+      color: var(--nv-green);
+      font-family: var(--font-mono);
+      font-weight: 800;
+    }
+    .hero-title .date-select {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: inherit;
+      line-height: inherit;
+      color: var(--nv-green);
+      background-color: rgba(118, 185, 0, 0.08);
+      border: 1px solid rgba(118, 185, 0, 0.45);
+      border-radius: 8px;
+      padding: 0 6px;
+      cursor: pointer;
+    }
+    .hero-title .date-select:hover,
+    .hero-title .date-select:focus {
+      border-color: var(--nv-green);
+      outline: none;
+    }
+    .hero-title .date-select option {
+      color: #111111;
+      background-color: #ffffff;
+      font-size: 16px;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 36px;
+      max-width: 780px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .kpi-card {
+      position: relative;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-top: 2px solid var(--border-strong);
+      padding: 24px 26px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--nv-green-border);
+      transform: translateY(-2px);
+    }
+
+    .kpi-card.is-highlight {
+      border-top: 2px solid var(--nv-green);
+      background: linear-gradient(180deg, rgba(118, 185, 0, 0.09) 0%, var(--bg-panel) 100%);
+      box-shadow: inset 0 1px 0 rgba(118, 185, 0, 0.25), 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .kpi-label-en {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: clamp(34px, 4vw, 50px);
+      font-weight: 800;
+      line-height: 1.05;
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: -0.03em;
+    }
+
+    .kpi-card.is-highlight .kpi-value {
+      color: var(--nv-green);
+      text-shadow: 0 0 24px rgba(118, 185, 0, 0.35);
+    }
+
+    .kpi-label-zh {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-unit {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--nv-green);
+    }
+
+    /* Section Generic */
+    .section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--nv-green);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    /* How System Works */
+    .system-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .system-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--nv-green);
+      padding: 18px 18px 18px 16px;
+    }
+
+    .system-step {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--nv-green);
+      margin-bottom: 6px;
+    }
+
+    .system-card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .system-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Distribution Bar */
+    .dist-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+
+    .dist-bar {
+      display: flex;
+      height: 10px;
+      width: 100%;
+      background: #1d1d1d;
+      overflow: hidden;
+      gap: 2px;
+      margin: 12px 0 16px;
+    }
+
+    .dist-segment {
+      height: 100%;
+      background: var(--nv-green);
+      transition: opacity 0.15s ease;
+    }
+
+    .dist-legend {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      text-align: left;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    .legend-item:hover,
+    .legend-item.is-active {
+      border-color: var(--nv-green);
+      background: rgba(118, 185, 0, 0.08);
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .legend-swatch {
+      width: 8px;
+      height: 8px;
+      flex-shrink: 0;
+    }
+
+    .legend-name {
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .legend-count {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--nv-green);
+      flex-shrink: 0;
+    }
+
+    /* Controls Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding: 14px 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--nv-green-border);
+      color: #ffffff;
+    }
+
+    .pill-btn.is-active {
+      background: var(--nv-green);
+      color: #0b0b0b;
+      border-color: var(--nv-green);
+      font-weight: 700;
+    }
+
+    .pill-btn .pill-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      background: #0b0b0b;
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-family: var(--font-sans);
+      min-width: 220px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--nv-green);
+      box-shadow: 0 0 0 1px rgba(118, 185, 0, 0.35);
+    }
+
+    .action-btn {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--nv-green);
+      color: var(--nv-green);
+    }
+
+    /* Category Blocks */
+    .category-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .category-block {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .category-block.is-hidden {
+      display: none;
+    }
+
+    .category-header {
+      width: 100%;
+      background: linear-gradient(90deg, rgba(118, 185, 0, 0.08) 0%, rgba(21, 21, 21, 0.95) 55%);
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-sans);
+      transition: background 0.15s ease;
+    }
+
+    .category-header:hover {
+      background: linear-gradient(90deg, rgba(118, 185, 0, 0.15) 0%, rgba(26, 26, 26, 0.98) 65%);
+    }
+
+    .category-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .category-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #0b0b0b;
+      background: var(--nv-green);
+      padding: 2px 8px;
+      letter-spacing: 0.06em;
+    }
+
+    .category-name {
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .category-badge {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--nv-green);
+      border: 1px solid var(--nv-green-border);
+      background: rgba(118, 185, 0, 0.08);
+      padding: 2px 10px;
+    }
+
+    .category-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .chevron {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      color: var(--nv-green);
+      font-weight: 700;
+    }
+
+    .category-block.is-collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .category-body {
+      padding: 18px 20px 20px;
+    }
+
+    .category-block.is-collapsed .category-body {
+      display: none;
+    }
+
+    .collapsed-hint {
+      display: none;
+      padding: 12px 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: #101010;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .category-block.is-collapsed .collapsed-hint {
+      display: flex;
+    }
+
+    .collapsed-hint .expand-cta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--nv-green);
+      border: 1px solid var(--nv-green-border);
+      padding: 4px 10px;
+      background: rgba(118, 185, 0, 0.08);
+    }
+
+    /* Structured Violation Cards */
+    .structured-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .violation-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--nv-green);
+      padding: 18px 20px;
+    }
+
+    .violation-card.is-hidden {
+      display: none;
+    }
+
+    .vc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .vc-user-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-chip {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #222222;
+      border: 1px solid #383838;
+      padding: 3px 10px;
+    }
+
+    .vc-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--nv-green-bright);
+    }
+
+    .vc-fields {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 8px 14px;
+      font-size: 14px;
+    }
+
+    .vc-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-top: 2px;
+    }
+
+    .vc-value {
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .vc-quote {
+      background: #0d0d0d;
+      border: 1px solid #262626;
+      border-left: 2px solid #4a4a4a;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      color: #e6e6e6;
+    }
+
+    .vc-action {
+      color: var(--nv-green-bright);
+      font-weight: 700;
+    }
+
+    /* Occurrence List Items (Push categories) */
+    .push-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .push-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    .push-card:hover {
+      border-color: var(--nv-green-border);
+    }
+
+    .push-card.is-hidden {
+      display: none;
+    }
+
+    .push-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #222222;
+      padding-bottom: 8px;
+    }
+
+    .push-seq {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .occ-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .occ-item {
+      background: #0e0e0e;
+      border: 1px solid #222222;
+      padding: 10px 12px;
+    }
+
+    .occ-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .code-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--nv-green);
+      background: rgba(118, 185, 0, 0.1);
+      border: 1px solid rgba(118, 185, 0, 0.35);
+      padding: 1px 7px;
+    }
+
+    .floor-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #d4d4d4;
+      background: #1f1f1f;
+      border: 1px solid #343434;
+      padding: 1px 7px;
+    }
+
+    .occ-quote {
+      font-size: 14px;
+      color: #f0f0f0;
+      word-break: break-word;
+      margin-bottom: 4px;
+    }
+
+    .occ-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      border-top: 1px dashed #242424;
+      padding-top: 5px;
+      margin-top: 5px;
+    }
+
+    .occ-note-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--nv-green);
+      margin-right: 4px;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .empty-state.is-visible {
+      display: block;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 30px 0 44px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .footer-line {
+      display: inline-block;
+      border-top: 1px solid var(--nv-green-border);
+      padding-top: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* === v2: 彩色分類 + 酷炫動效 === */
+    @keyframes glowPulse {
+      0%, 100% { text-shadow: 0 0 24px rgba(118, 185, 0, 0.35); }
+      50% { text-shadow: 0 0 44px rgba(118, 185, 0, 0.8), 0 0 14px rgba(140, 214, 0, 0.6); }
+    }
+    .kpi-card.is-highlight .kpi-value {
+      animation: glowPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes topFlow {
+      from { background-position: 0% 0; }
+      to { background-position: 200% 0; }
+    }
+    .top-bar {
+      background-size: 200% 100%;
+      animation: topFlow 6s linear infinite;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(600px 300px at 15% -5%, rgba(56, 189, 248, 0.07), transparent 70%),
+        radial-gradient(700px 320px at 90% 0%, rgba(118, 185, 0, 0.08), transparent 70%),
+        radial-gradient(500px 400px at 50% 110%, rgba(167, 139, 250, 0.05), transparent 70%);
+      animation: auroraDrift 18s ease-in-out infinite alternate;
+    }
+    @keyframes auroraDrift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(2%, -1%, 0) scale(1.04); }
+    }
+
+    @keyframes barGrow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .dist-bar {
+      overflow: visible;
+    }
+    .dist-segment {
+      transform-origin: left center;
+      animation: barGrow 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      cursor: pointer;
+    }
+    .dist-segment:hover {
+      transform: scaleY(1.9);
+      filter: brightness(1.3) saturate(1.25);
+    }
+
+    .legend-item {
+      border-left: 3px solid transparent;
+    }
+    .legend-item:hover,
+    .legend-item.is-active {
+      border-color: var(--cat-color, var(--nv-green));
+      border-left-color: var(--cat-color, var(--nv-green));
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .legend-count {
+      color: var(--cat-color, var(--nv-green));
+    }
+
+    .pill-btn.is-active {
+      background: var(--cat-color, var(--nv-green));
+      border-color: var(--cat-color, var(--nv-green));
+    }
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .category-block {
+      border-left: 3px solid var(--cat-color, var(--border-subtle));
+    }
+    .category-header {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0%, rgba(21, 21, 21, 0.95) 55%);
+    }
+    .category-header:hover {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0%, rgba(26, 26, 26, 0.98) 65%);
+    }
+    .category-index {
+      background: var(--cat-color, var(--nv-green));
+    }
+    .category-badge {
+      color: var(--cat-color, var(--nv-green));
+      border-color: var(--cat-color, var(--nv-green-border));
+    }
+    .chevron {
+      color: var(--cat-color, var(--nv-green));
+    }
+    .violation-card {
+      border-left-color: var(--cat-color, var(--nv-green));
+    }
+    .collapsed-hint .expand-cta {
+      color: var(--cat-color, var(--nv-green));
+      border-color: var(--cat-color, var(--nv-green-border));
+    }
+
+    .violation-card,
+    .push-card,
+    .system-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .violation-card:hover,
+    .push-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cat-color, var(--nv-green-border));
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+    .system-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 18px rgba(118, 185, 0, 0.15);
+    }
+
+    /* === v3: PTT 終端機元素 + 更多動態 === */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--nv-green-bright);
+      border: 1px solid var(--nv-green-border);
+      background: rgba(118, 185, 0, 0.08);
+      padding: 4px 10px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--nv-green-bright);
+      animation: livePulse 1.4s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(140, 214, 0, 0.5); }
+      50% { box-shadow: 0 0 0 6px rgba(140, 214, 0, 0); }
+    }
+
+    .blink-cursor {
+      display: inline-block;
+      width: 10px;
+      height: 1em;
+      background: var(--nv-green);
+      margin-left: 6px;
+      vertical-align: -0.12em;
+      box-shadow: 0 0 10px rgba(118, 185, 0, 0.7);
+      animation: blinkStep 1s steps(1) infinite;
+    }
+    @keyframes blinkStep {
+      0%, 55% { opacity: 1; }
+      56%, 100% { opacity: 0; }
+    }
+
+    .float-symbols {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .float-sym {
+      position: absolute;
+      bottom: -40px;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(-6deg); opacity: 0; }
+      12% { opacity: 1; }
+      85% { opacity: 0.8; }
+      to { transform: translateY(-340px) rotate(8deg); opacity: 0; }
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+    }
+
+    .ptt-ticker {
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      background: #0d0d0d;
+      overflow: hidden;
+      padding: 9px 0;
+    }
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      width: max-content;
+      animation: tickerMove 36s linear infinite;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .ptt-ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .ticker-item {
+      padding: 0 14px;
+    }
+    .ticker-sym {
+      font-weight: 800;
+      margin-right: 6px;
+    }
+    .ticker-sep {
+      color: #333333;
+      padding: 0 4px;
+    }
+
+    .terminal-section {
+      padding-top: 0;
+    }
+    .terminal-box {
+      background: #050505;
+      border: 1px solid #2a2a2a;
+      box-shadow: 0 0 0 1px #000000, 0 0 32px rgba(118, 185, 0, 0.10), inset 0 0 60px rgba(118, 185, 0, 0.04);
+      font-family: var(--font-mono);
+      overflow: hidden;
+    }
+    .terminal-head {
+      display: flex;
+      justify-content: space-between;
+      background: linear-gradient(90deg, rgba(118, 185, 0, 0.22), rgba(118, 185, 0, 0.05));
+      color: #d9f99d;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 8px 14px;
+      border-bottom: 1px solid #222222;
+    }
+    .terminal-body {
+      padding: 16px;
+      font-size: 13.5px;
+      line-height: 2;
+      color: #b8e986;
+    }
+    .terminal-body b {
+      color: #ffffff;
+    }
+    .term-ok {
+      color: var(--nv-green-bright);
+      font-weight: 700;
+    }
+
+    .hot-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #0b0b0b;
+      background: #fb7185;
+      padding: 2px 8px;
+      animation: hotPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes hotPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(251, 113, 133, 0); }
+    }
+
+    /* === v4: 意見按鈕、終端機放大、跑馬燈置頂 === */
+    .hero-feedback-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--nv-green);
+      color: #0b0b0b;
+      border: 1px solid var(--nv-green);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 11px 20px;
+      cursor: pointer;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .hero-feedback-btn:hover {
+      box-shadow: 0 0 24px rgba(118, 185, 0, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .terminal-section {
+      padding-top: 36px;
+    }
+    .terminal-body {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 20px 22px;
+      font-size: 15px;
+      line-height: 2.1;
+    }
+    .terminal-head {
+      font-size: 13px;
+    }
+    .terminal-log {
+      min-width: 0;
+    }
+    .terminal-art {
+      border-left: 1px dashed #2a2a2a;
+      padding-left: 28px;
+      text-align: center;
+    }
+    .terminal-art-big {
+      font-family: var(--font-mono);
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--nv-green);
+      text-shadow: 0 0 28px rgba(118, 185, 0, 0.45);
+    }
+    .terminal-art-sub {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      color: #b8e986;
+      margin-top: 8px;
+    }
+
+    .feedback-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+    }
+    .feedback-modal.is-open {
+      display: block;
+    }
+    .feedback-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+    }
+    .feedback-dialog {
+      position: relative;
+      max-width: 520px;
+      margin: 12vh auto 0;
+      background: var(--bg-panel);
+      border: 1px solid var(--nv-green-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 32px rgba(118, 185, 0, 0.15);
+    }
+    .feedback-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .feedback-close {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 22px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .feedback-close:hover {
+      color: #ffffff;
+    }
+    .feedback-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .feedback-body label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+    .feedback-body input,
+    .feedback-body textarea {
+      background: #0b0b0b;
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-family: var(--font-sans);
+      outline: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .feedback-body input:focus,
+    .feedback-body textarea:focus {
+      border-color: var(--nv-green);
+      box-shadow: 0 0 0 1px rgba(118, 185, 0, 0.35);
+    }
+    .feedback-body textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .feedback-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 8px 0 0;
+    }
+    .feedback-status {
+      font-size: 13px;
+      color: var(--nv-green-bright);
+      font-weight: 700;
+      margin: 4px 0 0;
+      min-height: 18px;
+    }
+    .feedback-send:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    .feedback-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 0 18px 16px;
+    }
+    .feedback-send {
+      background: var(--nv-green);
+      color: #0b0b0b;
+      border: 1px solid var(--nv-green);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 18px;
+      cursor: pointer;
+    }
+    .feedback-send:hover {
+      box-shadow: 0 0 18px rgba(118, 185, 0, 0.45);
+    }
+
+    @media (max-width: 720px) {
+      .terminal-body {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .terminal-art {
+        border-left: none;
+        border-top: 1px dashed #2a2a2a;
+        padding: 16px 0 0;
+      }
+      .terminal-art-big {
+        font-size: 44px;
+      }
+    }
+
+    /* === v5: 按鈕移右上縮小、飄字加倍、MAGA 終端機、全部預設收合 === */
+    .hero .container {
+      position: relative;
+    }
+    .hero-feedback-btn {
+      position: absolute;
+      top: 0;
+      right: 24px;
+      background: transparent;
+      color: var(--nv-green-bright);
+      font-size: 12px;
+      padding: 8px 14px;
+    }
+    .hero-feedback-btn:hover {
+      background: var(--nv-green);
+      color: #0b0b0b;
+      box-shadow: 0 0 18px rgba(118, 185, 0, 0.4);
+    }
+
+    .terminal-art {
+      transform: rotate(-2deg);
+    }
+    .terminal-art-big {
+      font-size: 46px;
+    }
+    .terminal-art-big2 {
+      font-family: var(--font-mono);
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+      color: #f87171;
+      text-shadow: 0 0 28px rgba(248, 113, 113, 0.5);
+    }
+
+    @media (max-width: 720px) {
+      .hero-feedback-btn {
+        position: static;
+        margin-top: 16px;
+      }
+      .terminal-art-big,
+      .terminal-art-big2 {
+        font-size: 40px;
+      }
+    }
+
+    /* === v6: Hero 置中、按鈕移右下角、信封圖示美化 === */
+    .hero .container {
+      text-align: center;
+    }
+    .hero-subtitle {
+      margin: 0 auto 36px;
+    }
+    .hero-feedback-btn {
+      top: auto;
+      bottom: 0;
+      border-radius: 999px;
+      background: rgba(118, 185, 0, 0.12);
+      border: 1px solid rgba(118, 185, 0, 0.6);
+      box-shadow: 0 0 16px rgba(118, 185, 0, 0.18);
+      padding: 9px 16px;
+      font-size: 12.5px;
+    }
+    .hero-feedback-btn svg {
+      flex-shrink: 0;
+    }
+    .hero-feedback-btn:hover {
+      background: var(--nv-green);
+      color: #0b0b0b;
+      box-shadow: 0 0 24px rgba(118, 185, 0, 0.55);
+      transform: translateY(-1px);
+    }
+
+    /* === v9: 總瀏覽計數 === */
+    .hero-views {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 24px;
+    }
+    .hero-views span {
+      color: var(--nv-green-bright);
+      font-weight: 700;
+    }
+
+    /* === v10: Hero 收緊、按鈕與總瀏覽移到右側（副標題高度） === */
+    .hero {
+      padding: 24px 0 20px;
+    }
+    .hero .container {
+      position: static;
+    }
+    .hero-feedback-btn {
+      right: calc((100vw - 1240px) / 2 + 24px);
+      bottom: 16px;
+      top: auto;
+    }
+    .hero-views {
+      position: absolute;
+      right: 24px;
+      bottom: 16px;
+      margin: 0;
+      text-align: right;
+    }
+    @media (max-width: 1559px) {
+      .hero-feedback-btn {
+        position: static;
+        display: flex;
+        width: max-content;
+        margin: 16px auto 0;
+      }
+      .hero-views {
+        position: static;
+        margin: 12px auto 0;
+        text-align: center;
+      }
+    }
+
+    /* === v11: 手機版排版修正（iPhone 11 回饋） === */
+    .nowrap {
+      white-space: nowrap;
+    }
+    /* 2. 展開按鈕：不換行、不被擠壓 */
+    .collapsed-hint .expand-cta {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    /* 3. 終端機：關鍵詞不拆開 */
+    .terminal-body {
+      word-break: keep-all;
+    }
+    @media (max-width: 720px) {
+      /* 1. 篩選 pill：兩欄等寬 */
+      .filter-pills {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        flex: 1 1 100%;
+      }
+      .pill-btn {
+        min-width: 0;
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+      .pill-btn span:not(.pill-count):not(.pill-dot) {
+        flex: 1 1 auto;
+        min-width: 0;
+        text-align: center;
+      }
+      /* 3. 終端機框：字小一點 */
+      .terminal-body {
+        font-size: 13.5px;
+        line-height: 2;
+      }
+      /* 4. 標題：改小、允許換行 */
+      .section-header > div {
+        min-width: 0;
+      }
+      .section-title {
+        font-size: 19px;
+        overflow-wrap: break-word;
+      }
+    }
+
+    /* === v12: 終端機改 flex 段落，手機換行整段移動、不留孤字（問過小G） === */
+    .term-row {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 1em;
+      row-gap: 2px;
+    }
+    .term-item {
+      white-space: nowrap;
+    }
+
+    /* === 投票測試版：卡片右下角推/噓按鈕（v2：拿掉「這判決準嗎？」，按鈕改到最後一行右端） === */
+    .vote-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .vc-action,
+    .vc-value-last {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+    .vc-action > span,
+    .vc-value-last > span {
+      flex: 1 1 auto;
+    }
+    .occ-quote-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+    .occ-quote-row .occ-quote {
+      flex: 1 1 auto;
+    }
+    .occ-note {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+    .occ-note-text {
+      flex: 1 1 auto;
+    }
+    .vote-btn {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1;
+      padding: 7px 12px;
+      min-width: 64px;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: transparent;
+      color: #c9cdd6;
+      cursor: pointer;
+    }
+    .vote-btn .vote-count {
+      font-weight: 700;
+      margin-left: 2px;
+    }
+    .vote-btn.vote-up.is-active {
+      background: rgba(118, 185, 0, 0.18);
+      border-color: #76b900;
+      color: #a5e22e;
+    }
+    .vote-btn.vote-down.is-active {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: #fb7185;
+      color: #fda4af;
+    }
+    .vote-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+    @media (pointer: coarse) {
+      .vote-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 8px 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .system-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .dist-legend {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .push-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        padding: 36px 0 28px;
+      }
+      .kpi-grid,
+      .system-grid,
+      .dist-legend {
+        grid-template-columns: 1fr;
+      }
+      .vc-fields {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .vc-label {
+        margin-top: 6px;
+      }
+      .search-input {
+        width: 100%;
+        min-width: 0;
+      }
+      .toolbar-actions {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <div class="ptt-ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+
+  <header class="hero">
+    <div class="float-symbols" aria-hidden="true">
+      <span class="float-sym" style="left:6%; font-size:22px; color:rgba(118,185,0,0.16); animation-duration:11s; animation-delay:0s;">推</span>
+      <span class="float-sym" style="left:18%; font-size:15px; color:rgba(56,189,248,0.14); animation-duration:14s; animation-delay:2s;">噓</span>
+      <span class="float-sym" style="left:38%; font-size:26px; color:rgba(251,146,60,0.13); animation-duration:12s; animation-delay:4s;">→</span>
+      <span class="float-sym" style="left:58%; font-size:18px; color:rgba(118,185,0,0.15); animation-duration:13s; animation-delay:1s;">爆</span>
+      <span class="float-sym" style="left:74%; font-size:24px; color:rgba(232,121,249,0.13); animation-duration:15s; animation-delay:3s;">推</span>
+      <span class="float-sym" style="left:88%; font-size:16px; color:rgba(45,212,191,0.14); animation-duration:11s; animation-delay:5s;">噓</span>
+      <span class="float-sym" style="left:2%; font-size:20px; color:rgba(118,185,0,0.15); animation-duration:12s; animation-delay:6s;">推</span>
+      <span class="float-sym" style="left:12%; font-size:17px; color:rgba(56,189,248,0.13); animation-duration:13s; animation-delay:7s;">→</span>
+      <span class="float-sym" style="left:26%; font-size:24px; color:rgba(251,146,60,0.14); animation-duration:14s; animation-delay:8s;">爆</span>
+      <span class="float-sym" style="left:47%; font-size:16px; color:rgba(232,121,249,0.13); animation-duration:12s; animation-delay:9s;">噓</span>
+      <span class="float-sym" style="left:66%; font-size:21px; color:rgba(118,185,0,0.15); animation-duration:15s; animation-delay:2.5s;">推</span>
+      <span class="float-sym" style="left:92%; font-size:23px; color:rgba(251,146,60,0.13); animation-duration:13s; animation-delay:8.5s;">爆</span>
+    </div>
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        <span>DAILY MODERATION REPORT // <span id="hero-date">2026-12-15</span></span>
+        <span class="live-badge"><span class="live-dot"></span>巡邏中 LIVE</span>
+      </div>
+      <h1 class="hero-title">
+        AI 板主每日違規報告：<select class="date-select" aria-label="選擇報告日期" onchange="if(this.value){location.href=this.value;}"><option value="index.html">2026-12-14</option><option value="" selected>2026-12-15</option></select><span class="blink-cursor"></span>
+      </h1>
+      <p class="hero-subtitle">
+        針對看板全日公開文章與推文進行自動化板規稽核，將違規事實、原文紀錄與初判建議完整公開呈現。
+      </p>
+    </div>
+    <p class="hero-views" id="hero-views" hidden>總瀏覽 <span id="view-count">…</span> 人次</p>
+    <button type="button" class="hero-feedback-btn" id="feedback-open-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>給 AI 板主建議</button>
+  </header>
+
+  <main>
+    <!-- PTT 終端機狀態 -->
+    <section class="section terminal-section">
+      <div class="container">
+        <div class="terminal-box">
+          <div class="terminal-head"><span>批踢踢實業坊</span><span>ptt.cc</span></div>
+          <div class="terminal-body">
+            <div class="terminal-log">
+              <div class="term-row"><span class="term-item">看板《Gossiping》八卦板</span><span class="term-item">2026-12-15 巡邏紀錄</span></div>
+              <div class="term-row"><span class="term-item">文章 <b>837</b> 篇</span><span class="term-item">推文 <b>26,462</b> 樓</span><span class="term-item">違規 <b>95</b> 件</span></div>
+              <div class="term-row"><span class="term-item">系統狀態：<span class="term-ok">巡邏中</span></span><span class="term-item">分類 <b>7</b> 類</span><span class="term-item">最大宗：板規七推文 <b>74</b> 件</span></div>
+              <div>※ 發信站: 批踢踢實業坊(ptt.cc)<span class="blink-cursor"></span></div>
+            </div>
+            <div class="terminal-art" aria-hidden="true">
+              <div class="terminal-art-big">MAKE PTT</div>
+              <div class="terminal-art-big2">GREAT AGAIN</div>
+              <div class="terminal-art-sub">★ EST. 1995 ★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 違規明細與分布 -->
+    <section class="section" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">VIOLATION BREAKDOWN // 95 CASES</div>
+            <h2 class="section-title">各分類違規明細（共 7 類、95 件）</h2>
+          </div>
+        </div>
+
+        <div class="dist-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:13px; color:var(--text-secondary);">違規類別佔比總覽（點擊類別可快速篩選）</span>
+            <span style="font-family:var(--font-mono); font-size:12px; color:var(--nv-green);">TOTAL: 95 CASES</span>
+          </div>
+          <div class="dist-bar" id="dist-bar"></div>
+          <div class="dist-legend" id="dist-legend"></div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills" id="filter-pills"></div>
+          <div class="toolbar-actions">
+            <input type="search" id="search-input" class="search-input" placeholder="搜尋用戶、代碼、樓層或原文..." aria-label="搜尋違規紀錄" />
+            <button type="button" class="action-btn" id="expand-all-btn">全部展開</button>
+            <button type="button" class="action-btn" id="collapse-all-btn">全部收合</button>
+          </div>
+        </div>
+
+        <div class="category-list" id="category-list"></div>
+        <div class="empty-state" id="empty-state">找不到符合搜尋條件的違規紀錄，請調整關鍵字或重設分類篩選。</div>
+      </div>
+    </section>
+    <!-- 系統如何做到 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">SYSTEM ARCHITECTURE</div>
+            <h2 class="section-title">系統如何做到</h2>
+          </div>
+        </div>
+        <div class="system-grid">
+          <div class="system-card">
+            <div class="system-step">01 // FULL SCAN</div>
+            <h3>全日自動掃描</h3>
+            <p>完整涵蓋當日 837 篇文章與 26,462 樓推文，全量檢視無遺漏。</p>
+          </div>
+          <div class="system-card">
+            <div class="system-step">02 // RULE MATCHING</div>
+            <h3>逐則比對板規</h3>
+            <p>針對政問、板規七謾罵、新聞重複張貼、超貼及媒體來源規範逐一核對。</p>
+          </div>
+          <div class="system-card">
+            <div class="system-step">03 // EVIDENCE LOG</div>
+            <h3>違規原文留存</h3>
+            <p>逐件記錄匿名用戶代號、文章代碼、樓層與違規原文，確保判定脈絡可檢視。</p>
+          </div>
+          <div class="system-card">
+            <div class="system-step">04 // CLASSIFICATION</div>
+            <h3>分類與建議處分</h3>
+            <p>自動彙整為 7 大違規類別並標註不含前科的初判處分建議供參考。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-line">本報告由 AI 板主系統自動產出，僅供參考。</div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal" id="feedback-modal" aria-hidden="true">
+    <div class="feedback-backdrop" data-close></div>
+    <div class="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+      <div class="feedback-head">
+        <span id="feedback-title">給 AI 板主建議</span>
+        <button type="button" class="feedback-close" data-close aria-label="關閉">×</button>
+      </div>
+      <div class="feedback-body">
+        <label>主旨</label>
+        <input type="text" id="feedback-subject" value="給 AI 板主的建議" />
+        <label>內容</label>
+        <textarea id="feedback-message" rows="6" placeholder="寫下你的建議，例如：哪個判決不合理、希望多抓哪種違規…"></textarea>
+        <p class="feedback-note">留言只會被管理者看到，不會公開顯示；每天早上整理一次寄給管理者。</p>
+        <p class="feedback-status" id="feedback-status"></p>
+      </div>
+      <div class="feedback-actions">
+        <button type="button" class="action-btn" data-close>取消</button>
+        <button type="button" class="feedback-send" id="feedback-send">寄出建議</button>
+      </div>
+    </div>
+  </div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <!-- v13: 主 script 移到 </body> 前，修正留言框 getElementById 拿 null 的 bug（球球抓到、小G確認） -->
+  <!-- v14: 卡片推/噓投票正式版（接後端；三點修正：後端票數載入後寫回本機、key 加識別碼、觸控按鈕 40px；球球、小A、Grok 三邊一致） -->
+  <script>
+    const REPORT_DATA = {
+     "title": "AI 板主每日違規報告",
+     "date": "2026-12-15",
+     "stats": {
+      "articles": 837,
+      "pushes": 26462,
+      "violations": 95
+     },
+     "categories": [
+      {
+       "name": "政問（文章）",
+       "count": 10,
+       "items": [
+        {
+         "user": "用戶 001",
+         "title": "政問（問民主／選舉）",
+         "fact": "問卦問民主是否只是讓極權合理化私慾的假象，問選舉投票制度。",
+         "quote": "[問卦] 民主是在塑造人民可以作主的假象？（M.1797282840.A.F48，05:14）；內文「有沒有八卦」。",
+         "rule": "板規四（政問）。",
+         "action": "水桶 3 個月（不含前科的初判，僅供參考）。",
+         "earlier": ""
+        },
+        {
+         "user": "用戶 002",
+         "title": "政問（問政府政策動機）",
+         "fact": "問卦問堅持廢核是否為了送台積電給美國，問民進黨與美國交換政治籌碼。",
+         "quote": "[問卦] 堅持廢核是為了送台積電給美國？（M.1797306047.A.77E，11:40）；內文「台灣人無法知道美國跟民進黨為此交換了什麼政治籌碼」。",
+         "rule": "板規四（政問）。",
+         "action": "水桶 3 個月（不含前科的初判，僅供參考）。",
+         "earlier": ""
+        },
+        {
+         "user": "用戶 003",
+         "title": "政問（問政府機關）",
+         "fact": "問卦問台北警察是否太鬆散、是否漸漸被滲透，問總統府周邊國安警覺。",
+         "quote": "[問卦]脆:檢舉有人拍總統府,台北警不重視被滲透（M.1797309264.A.137，12:34）；內文「台北的警察也漸漸地被滲透了呢？」。",
+         "rule": "板規四（政問）。",
+         "action": "水桶 3 個月（不含前科的初判，僅供參考）。",
+         "earlier": ""
+        },
+        {
+         "user": "用戶 004",
+         "title": "政問（問政府政策）",
+         "fact": "問卦問國安基金明明兩兆為何護不了盤，問選舉完政府是否不理人。",
+         "quote": "[問卦] 國安基金不是兩兆嗎？怎麼護不了盤（M.1797309324.A.454，12:35）；內文「選舉完就不理人了嗎？」。",
+         "rule": "板規四（政問）。",
+         "action": "水桶 3 個月（不含前科的初判，僅供參考）。",
+         "earlier": ""
+        },
+        {
+         "user": "用戶 005",
+         "title": "政問（問國內政治現象）",
+         "fact": "問卦問台灣麥卡錫主義氛圍大概會維持到什麼時候，問政治貼標籤現象。",
+         "quote": "[問卦] 台灣的麥卡錫主義會維持到什麼時候？（M.1797310762.A.7C3，12:59）；內文「這種氛圍大概會維持到什麼時候？」。",
+         "rule": "板規四（政問）。",
+         "action": "水桶 3 個月（不含前科的初判，僅供參考）。",
+         "earlier": ""
+        },
+        {
+         "user": "用戶 006",
+         "title": "政問（問政策設計）",
+         "fact": "問卦問普發兩萬設領及不領兩種選項是否可行，問稅收減免補償政策。",
+         "quote": "[問卦] 設領及不領兩種選項可行嗎？（M.1797314746.A.9A1，14:05）；內文「大家覺得可行嗎？」。",
+         "rule": "板規四（政問）。",
+         "action": "水桶 3 個月（不含前科的初判，僅供參考）。",
+         "earlier": ""
+        },
+        {
+         "user": "用戶 007",
+         "title": "政問（問兩岸政策）",
+         "fact": "問卦問台南直飛武漢復航到底方便誰，問直航政策是否國安危機。",
+         "quote": "[問卦] 台南直飛武漢 到底是方便誰？（M.1797317550.A.615，14:52）；內文「到底是要方便誰啊」。",
+         "rule": "板規四（政問）。",
+         "action": "水桶 3 個月（不含前科的初判，僅供參考）。",
+         "earlier": ""
+        },
+        {
+         "user": "用戶 008",
+         "title": "政問（問政府機關）",
+         "fact": "問卦問北檢沒起訴、沒進法院，能否算是法院或司法認證，問檢察機關認證效力。",
+         "quote": "[問卦] 北檢認證能算是法院(司法)認證嗎？（M.1797322892.A.131，16:21）；內文「那能算是法院認證嗎？或是司法認證嗎？」。",
+         "rule": "板規四（政問）。",
+         "action": "水桶 3 個月（不含前科的初判，僅供參考）。",
+         "earlier": ""
+        },
+        {
+         "user": "用戶 009",
+         "title": "政問（問選舉民調）",
+         "fact": "問卦假設民調只答第一選項致失真，問政治人物是否更願意傾聽民怨。",
+         "quote": "[問卦] 如果讓民調失真會怎麼樣？（M.1797330506.A.B03，18:28）；內文「是不是讓民調失真的同時，能讓政治人物更願意實地拜訪，傾聽民怨」。",
+         "rule": "板規四（政問）。",
+         "action": "水桶 3 個月（不含前科的初判，僅供參考）。",
+         "earlier": ""
+        },
+        {
+         "user": "用戶 010",
+         "title": "政問（問政治獻金法規）",
+         "fact": "問卦問公務員收 YT 抖內是否違法、境外捐款如何查核，問政治獻金法規。",
+         "quote": "[問卦] 公務員收斗內違法吧?（M.1797346313.A.C44，22:51）；內文「公務員能收YT斗內嗎」。",
+         "rule": "板規四（政問）。",
+         "action": "水桶 3 個月（不含前科的初判，僅供參考）。",
+         "earlier": ""
+        }
+       ]
+      },
+      {
+       "name": "板規七推文",
+       "count": 74,
+       "items": [
+        {
+         "user": "用戶 011",
+         "occurrences": [
+          {
+           "code": "D54",
+           "floor": "7F",
+           "quote": "一堆智障白人公德心差 水準跟黑人其……",
+           "note": "罵白人群體"
+          }
+         ]
+        },
+        {
+         "user": "用戶 012",
+         "occurrences": [
+          {
+           "code": "F3E",
+           "floor": "1F",
+           "quote": "青鳥就弱智，一下就被認知作戰",
+           "note": "罵青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 013",
+         "occurrences": [
+          {
+           "code": "470",
+           "floor": "7F",
+           "quote": "教孩子念書 ？？？白癡嗎？",
+           "note": "罵火車上教孩子的家長"
+          },
+          {
+           "code": "470",
+           "floor": "11F",
+           "quote": "的對孩子是好的嗎？ 智障父母",
+           "note": "罵火車上教孩子的家長"
+          }
+         ]
+        },
+        {
+         "user": "用戶 014",
+         "occurrences": [
+          {
+           "code": "D0E",
+           "floor": "89F",
+           "quote": "脆上灣姐基本上都白癡",
+           "note": "罵脆上台灣女網友"
+          }
+         ]
+        },
+        {
+         "user": "用戶 015",
+         "occurrences": [
+          {
+           "code": "86D",
+           "floor": "89F",
+           "quote": "一群滴能兒 智障",
+           "note": "罵青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 016",
+         "occurrences": [
+          {
+           "code": "D0E",
+           "floor": "13F",
+           "quote": "而且超過一半是女胖子 母豬",
+           "note": "罵街景事件中的女性"
+          }
+         ]
+        },
+        {
+         "user": "用戶 017",
+         "occurrences": [
+          {
+           "code": "D6B",
+           "floor": "3F",
+           "quote": "想死自己怎麼不去死 沒道理自己兒子躲好好",
+           "note": "詛咒主張教召者"
+          }
+         ]
+        },
+        {
+         "user": "用戶 018",
+         "occurrences": [
+          {
+           "code": "3C2",
+           "floor": "9F",
+           "quote": "跪舔洨滴能綠腦夢想國度",
+           "note": "罵綠營支持者"
+          }
+         ]
+        },
+        {
+         "user": "用戶 019",
+         "occurrences": [
+          {
+           "code": "FD0",
+           "floor": "116F",
+           "quote": "會講出威脅罪一聽就是個白癡",
+           "note": "罵新聞中的女旅客"
+          }
+         ]
+        },
+        {
+         "user": "用戶 020",
+         "occurrences": [
+          {
+           "code": "D6B",
+           "floor": "8F",
+           "quote": "事實就是，青鳥黑熊滴能兒是逃兵的懦夫",
+           "note": "罵青鳥／黑熊"
+          },
+          {
+           "code": "2FF",
+           "floor": "12F",
+           "quote": "滴能兒增殖中，洋流其實是種病毒！",
+           "note": "罵青鳥／黑熊"
+          }
+         ]
+        },
+        {
+         "user": "用戶 021",
+         "occurrences": [
+          {
+           "code": "5D9",
+           "floor": "114F",
+           "quote": "造謠死全家 賤種民進党沒有是非幹你娘",
+           "note": "罵造謠者與民進黨"
+          }
+         ]
+        },
+        {
+         "user": "用戶 022",
+         "occurrences": [
+          {
+           "code": "052",
+           "floor": "34F",
+           "quote": "賴皮 跟 苗 該死一死",
+           "note": "詛咒賴清德、苗博雅"
+          }
+         ]
+        },
+        {
+         "user": "用戶 023",
+         "occurrences": [
+          {
+           "code": "BB5",
+           "floor": "54F",
+           "quote": "會貸款就是沒錢啊 某樓智障喔",
+           "note": "罵特定樓層板友"
+          }
+         ]
+        },
+        {
+         "user": "用戶 024",
+         "occurrences": [
+          {
+           "code": "AA1",
+           "floor": "12F",
+           "quote": "民進黨有道歉嗎？ 真的一堆水滴能兒",
+           "note": "罵青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 025",
+         "occurrences": [
+          {
+           "code": "C96",
+           "floor": "10F",
+           "quote": "本作戰，青鳥死忠洨水滴肯定參加，對吧",
+           "note": "罵青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 026",
+         "occurrences": [
+          {
+           "code": "86D",
+           "floor": "210F",
+           "quote": "青鳥現在都進化成滴能而嗎？",
+           "note": "罵青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 027",
+         "occurrences": [
+          {
+           "code": "7CC",
+           "floor": "270F",
+           "quote": "青鳥40%？笑死 廢物一群",
+           "note": "罵青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 028",
+         "occurrences": [
+          {
+           "code": "7CC",
+           "floor": "312F",
+           "quote": "誰要為了一群滴能的妄想上戰場",
+           "note": "罵青鳥／沈伯洋支持者"
+          },
+          {
+           "code": "ACE",
+           "floor": "43F",
+           "quote": "主子跟信徒都很滴能",
+           "note": "罵青鳥／沈伯洋支持者"
+          }
+         ]
+        },
+        {
+         "user": "用戶 029",
+         "occurrences": [
+          {
+           "code": "7E5",
+           "floor": "47F",
+           "quote": "拜託低能兒抵制榮總",
+           "note": "罵抵制榮總的青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 030",
+         "occurrences": [
+          {
+           "code": "763",
+           "floor": "109F",
+           "quote": "滴能最愛貼牌貨，轉手一下就變MIT",
+           "note": "罵青鳥"
+          },
+          {
+           "code": "A50",
+           "floor": "104F",
+           "quote": "看到北捷閘門就焦慮的滴能兒人呢",
+           "note": "罵青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 031",
+         "occurrences": [
+          {
+           "code": "A50",
+           "floor": "90F",
+           "quote": "解放軍直航，青鳥不出來吵嗎？",
+           "note": "點名青鳥出來說話"
+          }
+         ]
+        },
+        {
+         "user": "用戶 032",
+         "occurrences": [
+          {
+           "code": "A50",
+           "floor": "80F",
+           "quote": "水滴不出征嗎？國安耶",
+           "note": "點名小水滴"
+          }
+         ]
+        },
+        {
+         "user": "用戶 033",
+         "occurrences": [
+          {
+           "code": "7CC",
+           "floor": "298F",
+           "quote": "？讓青鳥先強制服役阿",
+           "note": "點名青鳥服役"
+          }
+         ]
+        },
+        {
+         "user": "用戶 034",
+         "occurrences": [
+          {
+           "code": "47B",
+           "floor": "273F",
+           "quote": "投綠共的優先教召好嗎？",
+           "note": "點名投民進黨者"
+          }
+         ]
+        },
+        {
+         "user": "用戶 035",
+         "occurrences": [
+          {
+           "code": "2CD",
+           "floor": "68F",
+           "quote": "憨鳥真的是超級白癡 看到了沒",
+           "note": "罵青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 036",
+         "occurrences": [
+          {
+           "code": "C31",
+           "floor": "32F",
+           "quote": "打不贏還不用車撞 幹你娘弱智被打活該",
+           "note": "罵新聞中的華裔當事人"
+          }
+         ]
+        },
+        {
+         "user": "用戶 037",
+         "occurrences": [
+          {
+           "code": "ACE",
+           "floor": "41F",
+           "quote": "小水滴=滴能兒",
+           "note": "罵小水滴"
+          }
+         ]
+        },
+        {
+         "user": "用戶 038",
+         "occurrences": [
+          {
+           "code": "27D",
+           "floor": "92F",
+           "quote": "洋流果然是一群滴能兒",
+           "note": "罵洋流"
+          }
+         ]
+        },
+        {
+         "user": "用戶 039",
+         "occurrences": [
+          {
+           "code": "27D",
+           "floor": "90F",
+           "quote": "滴能兒素質不意外",
+           "note": "罵小水滴"
+          }
+         ]
+        },
+        {
+         "user": "用戶 040",
+         "occurrences": [
+          {
+           "code": "27D",
+           "floor": "106F",
+           "quote": "滴能兒不意外",
+           "note": "罵小水滴"
+          }
+         ]
+        },
+        {
+         "user": "用戶 041",
+         "occurrences": [
+          {
+           "code": "7E5",
+           "floor": "48F",
+           "quote": "這群低能兒這樣活著不累嗎？",
+           "note": "罵抵制榮總的青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 042",
+         "occurrences": [
+          {
+           "code": "7CC",
+           "floor": "394F",
+           "quote": "白癡才幫綠共黨打仗",
+           "note": "罵挺民進黨打仗者"
+          }
+         ]
+        },
+        {
+         "user": "用戶 043",
+         "occurrences": [
+          {
+           "code": "7CC",
+           "floor": "386F",
+           "quote": "不是這樣的喔滴能兒要衝啊",
+           "note": "叫青鳥衝上戰場"
+          }
+         ]
+        },
+        {
+         "user": "用戶 044",
+         "occurrences": [
+          {
+           "code": "D49",
+           "floor": "6F",
+           "quote": "別跟滴能青鳥認真==",
+           "note": "罵青鳥、高雄人"
+          },
+          {
+           "code": "4D7",
+           "floor": "2F",
+           "quote": "高雄人真的智障才吃這套==",
+           "note": "罵青鳥、高雄人"
+          }
+         ]
+        },
+        {
+         "user": "用戶 045",
+         "occurrences": [
+          {
+           "code": "5D9",
+           "floor": "344F",
+           "quote": "花媽不是生重病？到底死了沒？",
+           "note": "詛咒陳菊"
+          }
+         ]
+        },
+        {
+         "user": "用戶 046",
+         "occurrences": [
+          {
+           "code": "461",
+           "floor": "30F",
+           "quote": "製造恐慌的腦殘啊 貼文的那白癡",
+           "note": "罵發文者"
+          }
+         ]
+        },
+        {
+         "user": "用戶 047",
+         "occurrences": [
+          {
+           "code": "41C",
+           "floor": "26F",
+           "quote": "DPP那些政客去死 然後去嗆他更深綠的爸",
+           "note": "詛咒民進黨政客"
+          }
+         ]
+        },
+        {
+         "user": "用戶 048",
+         "occurrences": [
+          {
+           "code": "F48",
+           "floor": "63F",
+           "quote": "你的一票與智障等值→培養智障",
+           "note": "罵發文者"
+          }
+         ]
+        },
+        {
+         "user": "用戶 049",
+         "occurrences": [
+          {
+           "code": "86D",
+           "floor": "109F",
+           "quote": "看，鶄已經夠白癡了，滴能更誇張",
+           "note": "罵青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 050",
+         "occurrences": [
+          {
+           "code": "78F",
+           "floor": "89F",
+           "quote": "超白癡的 這咖就是仗著家裡有錢 隨心所欲",
+           "note": "罵新聞主角楊理博"
+          }
+         ]
+        },
+        {
+         "user": "用戶 051",
+         "occurrences": [
+          {
+           "code": "470",
+           "floor": "266F",
+           "quote": "教小孩帶回家，媽的智障",
+           "note": "罵車上教小孩的家長"
+          }
+         ]
+        },
+        {
+         "user": "用戶 052",
+         "occurrences": [
+          {
+           "code": "470",
+           "floor": "470F",
+           "quote": "白癡家長 滾回家念 在車上吵別人幹麻",
+           "note": "罵家長"
+          }
+         ]
+        },
+        {
+         "user": "用戶 053",
+         "occurrences": [
+          {
+           "code": "378",
+           "floor": "43F",
+           "quote": "不論在哪最討厭聽小屁猴和母豬尖叫",
+           "note": "罵火車上尖叫的女性"
+          }
+         ]
+        },
+        {
+         "user": "用戶 054",
+         "occurrences": [
+          {
+           "code": "86B",
+           "floor": "14F",
+           "quote": "送外賣安全帽都有鏡頭啊 滴能兒被洗到弱智",
+           "note": "罵青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 055",
+         "occurrences": [
+          {
+           "code": "7CC",
+           "floor": "695F",
+           "quote": "怎麼會沒有智障40%勒",
+           "note": "罵民進黨支持者、青鳥"
+          },
+          {
+           "code": "7CC",
+           "floor": "227F",
+           "quote": "來來來，智障鶄還不出征",
+           "note": "罵民進黨支持者、青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 056",
+         "occurrences": [
+          {
+           "code": "A37",
+           "floor": "13F",
+           "quote": "你看昨天那個很智障直播主在 訪問大家 就",
+           "note": "罵特定直播主"
+          }
+         ]
+        },
+        {
+         "user": "用戶 057",
+         "occurrences": [
+          {
+           "code": "2CD",
+           "floor": "176F",
+           "quote": "對啦日本也是文科大學生先去死",
+           "note": "詛咒文科大學生"
+          }
+         ]
+        },
+        {
+         "user": "用戶 058",
+         "occurrences": [
+          {
+           "code": "82B",
+           "floor": "42F",
+           "quote": "一審都還沒出來慘三小 智障記者",
+           "note": "罵本篇記者"
+          }
+         ]
+        },
+        {
+         "user": "用戶 059",
+         "occurrences": [
+          {
+           "code": "6C5",
+           "floor": "10F",
+           "quote": "白癡才會想打仗，對喔！綠畜就是白癡",
+           "note": "罵綠營支持者"
+          }
+         ]
+        },
+        {
+         "user": "用戶 060",
+         "occurrences": [
+          {
+           "code": "395",
+           "floor": "75F",
+           "quote": "不會裝白癡 吃屎嗎",
+           "note": "罵新聞中的新兵"
+          }
+         ]
+        },
+        {
+         "user": "用戶 061",
+         "occurrences": [
+          {
+           "code": "597",
+           "floor": "326F",
+           "quote": "助紂為虐的垃圾去死一死好",
+           "note": "詛咒電視台從業人員"
+          }
+         ]
+        },
+        {
+         "user": "用戶 062",
+         "occurrences": [
+          {
+           "code": "EFA",
+           "floor": "179F",
+           "quote": "跑啊，我可不想死，40%要死去死吧",
+           "note": "詛咒民進黨支持者"
+          }
+         ]
+        },
+        {
+         "user": "用戶 063",
+         "occurrences": [
+          {
+           "code": "EFA",
+           "floor": "332F",
+           "quote": "先殺綠共狗官在殺智障傻鳥",
+           "note": "罵青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 064",
+         "occurrences": [
+          {
+           "code": "160",
+           "floor": "20F",
+           "quote": "台灣有40%的腦殘很恐怖。",
+           "note": "罵民進黨支持者"
+          }
+         ]
+        },
+        {
+         "user": "用戶 065",
+         "occurrences": [
+          {
+           "code": "9AC",
+           "floor": "1F",
+           "quote": "這案子的辯護真的是個奇葩腦殘",
+           "note": "罵辯護律師"
+          }
+         ]
+        },
+        {
+         "user": "用戶 066",
+         "occurrences": [
+          {
+           "code": "456",
+           "floor": "576F",
+           "quote": "檢察官都智障啊 腦殘乞丐文組犬",
+           "note": "罵檢察官"
+          }
+         ]
+        },
+        {
+         "user": "用戶 067",
+         "occurrences": [
+          {
+           "code": "06B",
+           "floor": "7F",
+           "quote": "有沒有可能是那個捕手是智障",
+           "note": "罵特定捕手"
+          }
+         ]
+        },
+        {
+         "user": "用戶 068",
+         "occurrences": [
+          {
+           "code": "A7D",
+           "floor": "57F",
+           "quote": "人家都先轉台幣了你還給他加個0……智障",
+           "note": "罵發文者"
+          }
+         ]
+        },
+        {
+         "user": "用戶 069",
+         "occurrences": [
+          {
+           "code": "89E",
+           "floor": "50F",
+           "quote": "高雄智障鳥屁都不敢放",
+           "note": "罵高雄青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 070",
+         "occurrences": [
+          {
+           "code": "C3F",
+           "floor": "7F",
+           "quote": "就一個整個很智障，到現在還在放不下",
+           "note": "罵新聞主角許芊芊"
+          }
+         ]
+        },
+        {
+         "user": "用戶 071",
+         "occurrences": [
+          {
+           "code": "AA1",
+           "floor": "1F",
+           "quote": "母豬的信徒",
+           "note": "罵蔡英文支持者"
+          }
+         ]
+        },
+        {
+         "user": "用戶 072",
+         "occurrences": [
+          {
+           "code": "E62",
+           "floor": "56F",
+           "quote": "有男朋友的人見面還要收4500 把炮哥當白癡4",
+           "note": "罵炮哥群體"
+          }
+         ]
+        },
+        {
+         "user": "用戶 073",
+         "occurrences": [
+          {
+           "code": "0D2",
+           "floor": "26F",
+           "quote": "出一張嘴就好 要死你們自己去死",
+           "note": "詛咒主張愛國的論者"
+          }
+         ]
+        },
+        {
+         "user": "用戶 074",
+         "occurrences": [
+          {
+           "code": "F8D",
+           "floor": "7F",
+           "quote": "為小孩心智未成熟,對牛彈琴跟白癡一樣",
+           "note": "罵17歲嫌犯"
+          }
+         ]
+        },
+        {
+         "user": "用戶 075",
+         "occurrences": [
+          {
+           "code": "7CC",
+           "floor": "499F",
+           "quote": "滴能兒青鳥自己去打就好了",
+           "note": "罵青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 076",
+         "occurrences": [
+          {
+           "code": "7CC",
+           "floor": "173F",
+           "quote": "青鳥家人死光光了",
+           "note": "詛咒青鳥家人"
+          }
+         ]
+        },
+        {
+         "user": "用戶 077",
+         "occurrences": [
+          {
+           "code": "7CC",
+           "floor": "200F",
+           "quote": "爽 中南部青鳥死好",
+           "note": "詛咒中南部青鳥"
+          }
+         ]
+        },
+        {
+         "user": "用戶 078",
+         "occurrences": [
+          {
+           "code": "974",
+           "floor": "7F",
+           "quote": "華人/中國人只剩下低能青鳥了 可悲",
+           "note": "罵青鳥"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "板規七文章",
+       "count": 2,
+       "items": [
+        {
+         "user": "用戶 079",
+         "title": "板規七文章（謾罵政治族群）",
+         "fact": "回文罵「賣台綠共腦殘癩皮狗」，辱罵民進黨支持者政治族群。",
+         "quote": "Re: [問卦] G20習近平跟川普有說有笑脆上靜悄悄（M.1797320409.A.8D0，15:40）；文末「結果鬼島的賣台綠共腦殘癩皮狗還在幻想跟對岸『對等』，吃屎比較快」。",
+         "rule": "板規七（謾罵／攻擊特定族群）。",
+         "action": "水桶 7 天（不含前科的初判，僅供參考）。",
+         "earlier": ""
+        },
+        {
+         "user": "用戶 080",
+         "title": "板規七文章（謾罵政治族群）",
+         "fact": "回文罵 1450 等政治族群支持者為孬種，以母豬等詞攻擊。",
+         "quote": "Re: [問卦] 亡國感重怎台派沒號召當兵？（M.1797337979.A.7A9，20:32）；內文「民進黨就是怕死孬種，當年對岸飛機開繞，他媽的多少1450不敢上網路」。",
+         "rule": "板規七（謾罵／攻擊特定族群）。",
+         "action": "水桶 7 天（不含前科的初判，僅供參考）。",
+         "earlier": ""
+        }
+       ]
+      },
+      {
+       "name": "新聞重複張貼（新聞OP）",
+       "count": 6,
+       "items": [
+        {
+         "user": "用戶 081",
+         "title": "新聞重複張貼",
+         "fact": "晚發約 10 小時 20 分重貼同一則潛艦魚雷發射管新聞。",
+         "quote": "[新聞] 南韓媒體獨家報導稱「潛艦魚雷發射管被走私到台灣」 我軍方尚未回覆（M.1797293616.A.779，2026/12/15 08:13）。",
+         "rule": "板規三「相同新聞重覆者」。",
+         "action": "文章刪除，警告＋水桶 7 天（不含前科的初判，僅供參考）。",
+         "earlier": "用戶 090（M.1797256391.A.370，2026/12/14 21:53），同一則潛艦魚雷發射管新聞。"
+        },
+        {
+         "user": "用戶 082",
+         "title": "新聞重複張貼",
+         "fact": "晚發約 1 天 15 小時重貼同一則賴清德感謝新住民新聞。",
+         "quote": "[新聞] 賴清德感謝新住民、移工　「只要認同台灣就是這個國家的主人」（M.1797297938.A.8B8，2026/12/15 09:25）。",
+         "rule": "板規三「相同新聞重覆者」。",
+         "action": "文章刪除，警告＋水桶 7 天（不含前科的初判，僅供參考）。",
+         "earlier": "用戶 091（M.1797157351.A.4AD，2026/12/13 18:22），同一則賴清德感謝新住民新聞。"
+        },
+        {
+         "user": "用戶 083",
+         "title": "新聞重複張貼",
+         "fact": "晚發約 19 小時重貼同一則 30 秒吃烤雞挑戰新聞。",
+         "quote": "[新聞] 舉辦「30秒吃烤雞」挑戰！業者挨批嘆：考不上台大是台大的錯嗎（M.1797295945.A.A48，2026/12/15 08:52）。",
+         "rule": "板規三「相同新聞重覆者」。",
+         "action": "文章刪除，警告＋水桶 7 天（不含前科的初判，僅供參考）。",
+         "earlier": "用戶 092（M.1797226567.A.64D，2026/12/14 13:36），同一則 30 秒吃烤雞挑戰新聞。"
+        },
+        {
+         "user": "用戶 084",
+         "title": "新聞重複張貼",
+         "fact": "晚發 44 分鐘重貼同一則台灣宗教界遭中國關押新聞。",
+         "quote": "[新聞] 台灣宗教界24人遭中國關押 賴清德：只要他想、就可抓你（M.1797310930.A.903，2026/12/15 13:02）。",
+         "rule": "板規三「相同新聞重覆者」。",
+         "action": "文章刪除，警告＋水桶 7 天（不含前科的初判，僅供參考）。",
+         "earlier": "用戶 005（M.1797308332.A.11D，2026/12/15 12:18），自由時報同一篇新聞。"
+        },
+        {
+         "user": "用戶 085",
+         "title": "新聞重複張貼",
+         "fact": "晚發約 2 天重貼同一則賴清德感謝新住民新聞。",
+         "quote": "[新聞] 賴清德感謝新住民、移工　「只要認同台灣就是這個國家的主人」（M.1797333081.A.255，2026/12/15 19:11）。",
+         "rule": "板規三「相同新聞重覆者」。",
+         "action": "文章刪除，警告＋水桶 7 天（不含前科的初判，僅供參考）。",
+         "earlier": "用戶 091（M.1797157351.A.4AD，2026/12/13 18:22），同一則賴清德感謝新住民新聞。"
+        },
+        {
+         "user": "用戶 086",
+         "title": "新聞重複張貼",
+         "fact": "晚發約 2 小時 20 分重貼同一則總預算三讀新聞。",
+         "quote": "[新聞] 總預算三讀目標剩21日　綠籲藍白：別讓1萬元紅包卡立院過年（M.1797335161.A.BC7，2026/12/15 19:46）。",
+         "rule": "板規三「相同新聞重覆者」。",
+         "action": "文章刪除，警告＋水桶 7 天（不含前科的初判，僅供參考）。",
+         "earlier": "用戶 093（M.1797326806.A.B2B，2026/12/15 17:26），同一則總預算三讀新聞。"
+        }
+       ]
+      },
+      {
+       "name": "非許可媒體",
+       "count": 1,
+       "items": [
+        {
+         "user": "用戶 087",
+         "title": "非許可媒體",
+         "fact": "來源欄寫壹蘋新聞網，內文核心獨家內容引自禁發媒體鏡週刊。",
+         "quote": "[新聞] 許芊芊重回兆福診所　趙建銘被爆曾傳情書「妳讓我神魂顛倒」（M.1797296126.A.FA2，2026/12/15 08:55）；內文「根據《鏡週刊》報導」。",
+         "rule": "板規（新聞類，媒體來源；禁發媒體）。",
+         "action": "文章刪除＋水桶 7 天（不含前科的初判，僅供參考）。",
+         "earlier": ""
+        }
+       ]
+      },
+      {
+       "name": "超貼",
+       "count": 1,
+       "items": [
+        {
+         "user": "用戶 088",
+         "title": "超貼",
+         "fact": "同一天發文 6 篇（問卦 3 篇、回文 3 篇），超過一日 5 篇上限，超貼 1 篇。",
+         "quote": "當日 6 篇（12:25–19:23）：[問卦] 不覺得台股玩家很賤嗎？、[問卦] 要怎麼證明你們不是NPC？、[問卦] 刺激1995改成刺激1010劇本要怎寫等。",
+         "rule": "板規第二條（問卦一日三篇為限）＋總則（超貼）。",
+         "action": "水桶 1 個月（超貼 1 篇，不含前科的初判，僅供參考）。",
+         "earlier": ""
+        }
+       ]
+      },
+      {
+       "name": "濫用爆卦",
+       "count": 1,
+       "items": [
+        {
+         "user": "用戶 089",
+         "title": "濫用爆卦",
+         "fact": "40 分鐘內連發三篇爆卦，皆為公開科學新聞翻譯，無秘辛或親身經歷。",
+         "quote": "[爆卦] 首次實現自由電子和光子間的量子糾纏（M.1797307019.A.90E，11:56）；[爆卦] 美國與義大利將合作建造月球南極基地（M.1797308948.A.755，12:29）；[爆卦] 用56個原子做成世界最小聖誕樹（M.1797309462.A.44D，12:37）。",
+         "rule": "板規（爆卦須有秘辛或親身經歷）。",
+         "action": "警告 7 天（初犯，僅供參考）。",
+         "earlier": ""
+        }
+       ]
+      }
+     ]
+    };
+
+    const SWATCH_COLORS = [
+      "#38bdf8",
+      "#76B900",
+      "#fb923c",
+      "#e879f9",
+      "#facc15",
+      "#fb7185",
+      "#a78bfa",
+      "#2dd4bf"
+    ];
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    const state = {
+      activeCategory: "ALL",
+      searchQuery: ""
+    };
+
+    const distBarEl = document.getElementById("dist-bar");
+    const distLegendEl = document.getElementById("dist-legend");
+    const filterPillsEl = document.getElementById("filter-pills");
+    const categoryListEl = document.getElementById("category-list");
+    const searchInputEl = document.getElementById("search-input");
+    const emptyStateEl = document.getElementById("empty-state");
+
+    // Populate header date from REPORT_DATA
+    document.getElementById("hero-date").textContent = REPORT_DATA.date;
+
+    // Render distribution bar & legend
+    function renderOverview() {
+      const total = REPORT_DATA.stats.violations;
+      distBarEl.innerHTML = "";
+      distLegendEl.innerHTML = "";
+
+      REPORT_DATA.categories.forEach((cat, idx) => {
+        const color = SWATCH_COLORS[idx % SWATCH_COLORS.length];
+        const pct = (cat.count / total) * 100;
+
+        const seg = document.createElement("div");
+        seg.className = "dist-segment";
+        seg.style.width = `${pct}%`;
+        seg.style.backgroundColor = color;
+        seg.style.animationDelay = `${idx * 0.12}s`;
+        seg.title = `${cat.name}: ${cat.count} 件 (${pct.toFixed(1)}%)`;
+        distBarEl.appendChild(seg);
+
+        const legBtn = document.createElement("button");
+        legBtn.type = "button";
+        legBtn.className = "legend-item";
+        legBtn.dataset.catIndex = String(idx);
+        legBtn.style.setProperty("--cat-color", color);
+        legBtn.innerHTML = `
+          <span class="legend-left">
+            <span class="legend-swatch" style="background:${color};"></span>
+            <span class="legend-name">${escapeHtml(cat.name)}</span>
+          </span>
+          <span class="legend-count">${cat.count}</span>
+        `;
+        legBtn.addEventListener("click", () => {
+          const target = String(idx);
+          state.activeCategory = state.activeCategory === target ? "ALL" : target;
+          applyFilters(true);
+        });
+        distLegendEl.appendChild(legBtn);
+      });
+    }
+
+    // Render filter pills
+    function renderFilterPills() {
+      filterPillsEl.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "pill-btn is-active";
+      allBtn.dataset.cat = "ALL";
+      allBtn.innerHTML = `<span>全部類別</span><span class="pill-count">${REPORT_DATA.stats.violations}</span>`;
+      allBtn.addEventListener("click", () => {
+        state.activeCategory = "ALL";
+        applyFilters(false);
+      });
+      filterPillsEl.appendChild(allBtn);
+
+      REPORT_DATA.categories.forEach((cat, idx) => {
+        const color = SWATCH_COLORS[idx % SWATCH_COLORS.length];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn";
+        btn.dataset.cat = String(idx);
+        btn.style.setProperty("--cat-color", color);
+        btn.innerHTML = `<span class="pill-dot" style="background:${color};"></span><span>${escapeHtml(cat.name)}</span><span class="pill-count">${cat.count}</span>`;
+        btn.addEventListener("click", () => {
+          state.activeCategory = String(idx);
+          applyFilters(true);
+        });
+        filterPillsEl.appendChild(btn);
+      });
+    }
+
+    // Render 7 categories and 60 items
+    function renderCategories() {
+      categoryListEl.innerHTML = "";
+      const maxCount = Math.max(...REPORT_DATA.categories.map((c) => c.count));
+
+      REPORT_DATA.categories.forEach((cat, catIdx) => {
+        const catColor = SWATCH_COLORS[catIdx % SWATCH_COLORS.length];
+        const isLongList = true; // v5: 全部預設收合，點了再展開
+        const block = document.createElement("section");
+        block.className = `category-block${isLongList ? " is-collapsed" : ""}`;
+        block.dataset.catIndex = String(catIdx);
+        block.id = `cat-${catIdx}`;
+        block.style.setProperty("--cat-color", catColor);
+
+        const idxText = String(catIdx + 1).padStart(2, "0");
+
+        const headerBtn = document.createElement("button");
+        headerBtn.type = "button";
+        headerBtn.className = "category-header";
+        headerBtn.setAttribute("aria-expanded", isLongList ? "false" : "true");
+        headerBtn.innerHTML = `
+          <span class="category-header-left">
+            <span class="category-index">CAT ${idxText}</span>
+            <span class="category-name">${escapeHtml(cat.name)}</span>
+            <span class="category-badge">${cat.count} 件</span>
+            ${cat.count === maxCount ? '<span class="hot-badge">HOT</span>' : ""}
+          </span>
+          <span class="category-header-right">
+            <span class="toggle-text">${isLongList ? "點擊展開明細" : "點擊收合"}</span>
+            <span class="chevron">▼</span>
+          </span>
+        `;
+
+        const collapsedHint = document.createElement("div");
+        collapsedHint.className = "collapsed-hint";
+        collapsedHint.innerHTML = `
+          <span>此分類共收錄 <strong style="color:#ffffff; font-family:var(--font-mono);">${cat.count}</strong> 件違規紀錄（預設折疊以維持頁面閱讀流暢）。</span>
+          <span class="expand-cta">展開全部 ${cat.count} 件</span>
+        `;
+
+        const body = document.createElement("div");
+        body.className = "category-body";
+
+        const isStructured = cat.items.length > 0 && Object.prototype.hasOwnProperty.call(cat.items[0], "fact");
+
+        if (isStructured) {
+          const grid = document.createElement("div");
+          grid.className = "structured-grid";
+
+          cat.items.forEach((item, itemIdx) => {
+            const card = document.createElement("article");
+            card.className = "violation-card";
+            card.dataset.searchText = [
+              item.user,
+              item.title,
+              item.fact,
+              item.quote,
+              item.rule,
+              item.action,
+              item.earlier || ""
+            ].join(" ").toLowerCase();
+
+            const voteKey = voteKeyFor(cat.name, item.user, "a" + itemIdx);
+
+            card.innerHTML = `
+              <div class="vc-top">
+                <div class="vc-user-wrap">
+                  <span class="user-chip">${escapeHtml(item.user)}</span>
+                  <span class="vc-title">${escapeHtml(item.title)}</span>
+                </div>
+              </div>
+              <div class="vc-fields">
+                <div class="vc-label">違規事實</div>
+                <div class="vc-value">${escapeHtml(item.fact)}</div>
+                <div class="vc-label">違規原文</div>
+                <div class="vc-value"><div class="vc-quote">${escapeHtml(item.quote)}</div></div>
+                <div class="vc-label">違反板規</div>
+                <div class="vc-value">${escapeHtml(item.rule)}</div>
+                <div class="vc-label">建議處分</div>
+                <div class="vc-value vc-action"><span>${escapeHtml(item.action)}</span>${item.earlier ? "" : voteBoxHtml(voteKey)}</div>
+                ${item.earlier ? `<div class="vc-label">先發文紀錄</div><div class="vc-value vc-value-last"><span>${escapeHtml(item.earlier)}</span>${voteBoxHtml(voteKey)}</div>` : ""}
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+
+          body.appendChild(grid);
+        } else {
+          const grid = document.createElement("div");
+          grid.className = "push-grid";
+
+          cat.items.forEach((item, itemIdx) => {
+            const card = document.createElement("article");
+            card.className = "push-card";
+
+            const lastOcc = item.occurrences[item.occurrences.length - 1];
+            const voteKey = voteKeyFor(cat.name, item.user, lastOcc.code + ":" + lastOcc.floor);
+            const occStrings = [];
+            const occHtml = item.occurrences.map((occ, occIdx) => {
+              occStrings.push(occ.code, occ.floor, occ.quote, occ.note || "");
+              const isLast = occIdx === item.occurrences.length - 1;
+              const voteHtml = isLast ? voteBoxHtml(voteKey) : "";
+              const noteHtml = occ.note
+                ? `<div class="occ-note"><span class="occ-note-label">NOTE //</span><span class="occ-note-text">${escapeHtml(occ.note)}</span>${voteHtml}</div>`
+                : "";
+              const quoteRow = occ.note
+                ? `<div class="occ-quote">${escapeHtml(occ.quote)}</div>`
+                : `<div class="occ-quote-row"><div class="occ-quote">${escapeHtml(occ.quote)}</div>${voteHtml}</div>`;
+              return `
+                <div class="occ-item">
+                  <div class="occ-meta">
+                    <span class="code-tag">代碼 ${escapeHtml(occ.code)}</span>
+                    <span class="floor-tag">${escapeHtml(occ.floor)}</span>
+                  </div>
+                  ${quoteRow}
+                  ${noteHtml}
+                </div>
+              `;
+            }).join("");
+
+            card.dataset.searchText = [item.user, ...occStrings].join(" ").toLowerCase();
+
+            card.innerHTML = `
+              <div class="push-card-head">
+                <span class="user-chip">${escapeHtml(item.user)}</span>
+                <span class="push-seq">#${String(itemIdx + 1).padStart(2, "0")} / ${cat.count}</span>
+              </div>
+              <div class="occ-list">${occHtml}</div>
+            `;
+            grid.appendChild(card);
+          });
+
+          body.appendChild(grid);
+        }
+
+        function toggleBlock(forceExpand) {
+          const shouldCollapse = forceExpand === true
+            ? false
+            : forceExpand === false
+              ? true
+              : !block.classList.contains("is-collapsed");
+
+          block.classList.toggle("is-collapsed", shouldCollapse);
+          headerBtn.setAttribute("aria-expanded", shouldCollapse ? "false" : "true");
+          headerBtn.querySelector(".toggle-text").textContent = shouldCollapse ? "點擊展開明細" : "點擊收合";
+        }
+
+        headerBtn.addEventListener("click", () => toggleBlock());
+        collapsedHint.addEventListener("click", () => toggleBlock(true));
+
+        block._toggleBlock = toggleBlock;
+        block.appendChild(headerBtn);
+        block.appendChild(collapsedHint);
+        block.appendChild(body);
+        categoryListEl.appendChild(block);
+      });
+    }
+
+    function applyFilters(autoExpandSelected) {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      // Update active pill & legend states
+      filterPillsEl.querySelectorAll(".pill-btn").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.cat === state.activeCategory);
+      });
+
+      distLegendEl.querySelectorAll(".legend-item").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.catIndex === state.activeCategory);
+      });
+
+      let totalVisibleBlocks = 0;
+
+      categoryListEl.querySelectorAll(".category-block").forEach((block) => {
+        const catIdx = block.dataset.catIndex;
+        const catMatches = state.activeCategory === "ALL" || state.activeCategory === catIdx;
+
+        if (!catMatches) {
+          block.classList.add("is-hidden");
+          return;
+        }
+
+        const cards = block.querySelectorAll(".violation-card, .push-card");
+        let visibleCardsInBlock = 0;
+
+        cards.forEach((card) => {
+          const text = card.dataset.searchText || "";
+          const match = !q || text.includes(q);
+          card.classList.toggle("is-hidden", !match);
+          if (match) visibleCardsInBlock++;
+        });
+
+        if (visibleCardsInBlock === 0) {
+          block.classList.add("is-hidden");
+        } else {
+          block.classList.remove("is-hidden");
+          totalVisibleBlocks++;
+          if ((q || (autoExpandSelected && state.activeCategory !== "ALL")) && typeof block._toggleBlock === "function") {
+            block._toggleBlock(true);
+          }
+        }
+      });
+
+      emptyStateEl.classList.toggle("is-visible", totalVisibleBlocks === 0);
+    }
+
+    searchInputEl.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      applyFilters(false);
+    });
+
+    document.getElementById("expand-all-btn").addEventListener("click", () => {
+      categoryListEl.querySelectorAll(".category-block").forEach((block) => {
+        if (!block.classList.contains("is-hidden") && typeof block._toggleBlock === "function") {
+          block._toggleBlock(true);
+        }
+      });
+    });
+
+    document.getElementById("collapse-all-btn").addEventListener("click", () => {
+      categoryListEl.querySelectorAll(".category-block").forEach((block) => {
+        if (!block.classList.contains("is-hidden") && typeof block._toggleBlock === "function") {
+          block._toggleBlock(false);
+        }
+      });
+    });
+
+    renderOverview();
+    renderFilterPills();
+    renderCategories();
+
+    // 意見回饋留言板：POST 到 Apps Script，存進管理者專用試算表，不公開顯示
+    const FEEDBACK_ENDPOINT = "https://script.google.com/macros/s/AKfycbzpJGJ66KtVA3MycUqBG-VZ1pIMtriCEgUFhfz3QsMbxLTQ4JeI3bEQCKDhC3Bs2Xxm/exec";
+    const FEEDBACK_KEY = "ptt-feedback-2026";
+
+    // 總瀏覽計數：JSONP 呼叫 Apps Script 計數（每載入一次 +1，失敗時不顯示）
+    (function () {
+      var box = document.getElementById("hero-views");
+      var num = document.getElementById("view-count");
+      var done = false;
+      window.__pttViews = function (count) {
+        done = true;
+        num.textContent = Number(count).toLocaleString("en-US");
+        box.hidden = false;
+      };
+      var s = document.createElement("script");
+      s.src = FEEDBACK_ENDPOINT + "?action=hit&callback=__pttViews";
+      s.onerror = function () { box.hidden = true; };
+      document.head.appendChild(s);
+      setTimeout(function () { if (!done) box.hidden = true; }, 5000);
+    })();
+    const feedbackModal = document.getElementById("feedback-modal");
+    const feedbackSubject = document.getElementById("feedback-subject");
+    const feedbackMessage = document.getElementById("feedback-message");
+    const feedbackStatus = document.getElementById("feedback-status");
+    function openFeedback() {
+      feedbackModal.classList.add("is-open");
+      feedbackModal.setAttribute("aria-hidden", "false");
+      feedbackMessage.focus();
+    }
+    function closeFeedback() {
+      feedbackModal.classList.remove("is-open");
+      feedbackModal.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("feedback-open-btn").addEventListener("click", openFeedback);
+    feedbackModal.querySelectorAll("[data-close]").forEach((el) => {
+      el.addEventListener("click", closeFeedback);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeFeedback();
+    });
+    document.getElementById("feedback-send").addEventListener("click", () => {
+      const message = feedbackMessage.value.trim();
+      if (!message) {
+        feedbackStatus.textContent = "請先寫下建議內容。";
+        return;
+      }
+      if (!FEEDBACK_ENDPOINT) {
+        feedbackStatus.textContent = "留言板建置中，請稍後再試。";
+        return;
+      }
+      const sendBtn = document.getElementById("feedback-send");
+      sendBtn.disabled = true;
+      sendBtn.textContent = "傳送中…";
+      fetch(FEEDBACK_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          key: FEEDBACK_KEY,
+          subject: feedbackSubject.value.trim() || "給 AI 板主的建議",
+          message: message
+        })
+      }).then(() => {
+        feedbackStatus.textContent = "已送出，謝謝你的建議。";
+        feedbackMessage.value = "";
+        setTimeout(closeFeedback, 1200);
+      }).catch(() => {
+        feedbackStatus.textContent = "傳送失敗，請稍後再試。";
+      }).finally(() => {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "寄出建議";
+      });
+    });
+
+    // PTT 跑馬燈：7 類違規無縫循環
+    const tickerTrackEl = document.getElementById("ticker-track");
+    const tickSymbols = ["推", "噓", "→"];
+    const tickHalf = REPORT_DATA.categories.map((cat, idx) => {
+      const color = SWATCH_COLORS[idx % SWATCH_COLORS.length];
+      const sym = tickSymbols[idx % tickSymbols.length];
+      return `<span class="ticker-item"><span class="ticker-sym" style="color:${color}">${sym}</span>${escapeHtml(cat.name)} <b style="color:${color}">${cat.count} 件</b></span><span class="ticker-sep">◆</span>`;
+    }).join("");
+    tickerTrackEl.innerHTML = tickHalf + tickHalf;
+
+    // === 投票（測試版：票數只存在瀏覽器 localStorage，不連後端；正式版把 VOTE_TEST_MODE 改 false） ===
+    const VOTE_TEST_MODE = false;
+    const VOTE_ENDPOINT = FEEDBACK_ENDPOINT;
+    const VOTE_STORE_KEY = "ptt-votes-test-2026-12-15";
+    let votesLoaded = false;
+    function getVoterId() {
+      let id = null;
+      try { id = localStorage.getItem("ptt-voter-id"); } catch (e) {}
+      if (!id) {
+        id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ("v-" + Date.now() + "-" + Math.random().toString(36).slice(2));
+        try { localStorage.setItem("ptt-voter-id", id); } catch (e) {}
+      }
+      return id;
+    }
+    function voteKeyFor(catName, userLabel, extra) {
+      return REPORT_DATA.date + "|" + catName + "|" + userLabel + (extra ? "|" + extra : "");
+    }
+    function voteBoxHtml(key) {
+      return `<div class="vote-box" data-vote-key="${escapeHtml(key)}"><button type="button" class="vote-btn vote-up" data-vote="up">推 <span class="vote-count">0</span></button><button type="button" class="vote-btn vote-down" data-vote="down">噓 <span class="vote-count">0</span></button></div>`;
+    }
+    function readVoteStore() {
+      try { return JSON.parse(localStorage.getItem(VOTE_STORE_KEY) || "{}"); }
+      catch (e) { return {}; }
+    }
+    function writeVoteStore(store) {
+      try { localStorage.setItem(VOTE_STORE_KEY, JSON.stringify(store)); } catch (e) {}
+    }
+    function renderVoteBox(box, entry) {
+      const upBtn = box.querySelector(".vote-up");
+      const downBtn = box.querySelector(".vote-down");
+      upBtn.querySelector(".vote-count").textContent = entry.up;
+      downBtn.querySelector(".vote-count").textContent = entry.down;
+      upBtn.classList.toggle("is-active", entry.mine === "up");
+      downBtn.classList.toggle("is-active", entry.mine === "down");
+    }
+    function renderAllVotes(store) {
+      document.querySelectorAll(".vote-box").forEach((box) => {
+        const entry = (store && store[box.dataset.voteKey]) || { up: 0, down: 0, mine: null };
+        renderVoteBox(box, entry);
+      });
+    }
+    function loadVotes() {
+      if (VOTE_TEST_MODE) { votesLoaded = true; renderAllVotes(readVoteStore()); return; }
+      const cb = "__pttVotes";
+      window[cb] = function (data) {
+        const store = {};
+        const counts = (data && data.counts) || {};
+        const mine = (data && data.mine) || {};
+        Object.keys(counts).forEach((k) => {
+          store[k] = { up: counts[k].up || 0, down: counts[k].down || 0, mine: mine[k] || null };
+        });
+        // 後端資料同步寫回本機，讓 click handler 讀到正確數字，不蓋掉後端總票數
+        if (!VOTE_TEST_MODE) writeVoteStore(store);
+        votesLoaded = true;
+        renderAllVotes(store);
+      };
+      const s = document.createElement("script");
+      s.src = VOTE_ENDPOINT + "?action=votes&voterId=" + encodeURIComponent(getVoterId()) + "&callback=" + cb;
+      // 後端載入失敗時退回本機資料，投票不要整個卡死
+      s.onerror = function () { votesLoaded = true; renderAllVotes(readVoteStore()); };
+      document.head.appendChild(s);
+    }
+    function sendVoteToBackend(key, entry) {
+      fetch(VOTE_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ key: FEEDBACK_KEY, action: "vote", itemKey: key, voterId: getVoterId(), vote: entry.mine || "none" })
+      }).catch(() => {});
+    }
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".vote-btn");
+      if (!btn || !votesLoaded) return;
+      const box = btn.closest(".vote-box");
+      const key = box.dataset.voteKey;
+      const choice = btn.dataset.vote;
+      const store = readVoteStore();
+      const entry = store[key] || { up: 0, down: 0, mine: null };
+      if (entry.mine === choice) {
+        entry[choice] -= 1;
+        entry.mine = null;
+      } else {
+        if (entry.mine === "up") entry.up -= 1;
+        if (entry.mine === "down") entry.down -= 1;
+        entry[choice] += 1;
+        entry.mine = choice;
+      }
+      store[key] = entry;
+      writeVoteStore(store);
+      renderVoteBox(box, entry);
+      if (!VOTE_TEST_MODE) sendVoteToBackend(key, entry);
+    });
+    loadVotes();
+  </script>
+</body>
+</html>
